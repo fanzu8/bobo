@@ -495,12 +495,13 @@ public class MainActivity extends Activity {
 
         LinearLayout readoutRow = new LinearLayout(this);
         readoutRow.setOrientation(LinearLayout.HORIZONTAL);
-        readoutRow.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
+        // Leave only 2dp at the right edge so amplitude gets enough room and confidence/level shift right.
+        readoutRow.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 2), 0);
         // Readouts: frequency, amplitude (waveform colour), confidence, level (trend colour).
-        rxScopeFreq = addReadoutColumn(readoutRow, getString(R.string.readout_freq), Ui.TEXT, 18, false, 1.08f, 0);
-        rxScopeAmp = addReadoutColumn(readoutRow, getString(R.string.readout_amp), Ui.RX, 18, false, 1.10f, 6);
-        rxScopeConf = addReadoutColumn(readoutRow, getString(R.string.readout_conf), Ui.TEXT, 18, false, 0.92f, 6);
-        rxScopeDb = addReadoutColumn(readoutRow, getString(R.string.readout_db), Ui.GOOD, 18, false, 1.30f, 6);
+        rxScopeFreq = addReadoutColumn(readoutRow, getString(R.string.readout_freq), Ui.TEXT, 18, false, 1.04f, 0);
+        rxScopeAmp = addReadoutColumn(readoutRow, getString(R.string.readout_amp), Ui.RX, 18, false, 1.47f, 6);
+        rxScopeConf = addReadoutColumn(readoutRow, getString(R.string.readout_conf), Ui.TEXT, 18, false, 1.04f, 6);
+        rxScopeDb = addReadoutColumn(readoutRow, getString(R.string.readout_db), Ui.GOOD, 18, false, 1.40f, 6);
         LinearLayout dbCol = (LinearLayout) rxScopeDb.getParent();
         // Same font size as the level value (18sp), colour = real-time line colour.
         rxAttenText = Ui.textView(this, "", 18, CURRENT_COLOR, true);
