@@ -1034,7 +1034,51 @@ scripts/clean-install.sh dist/bobo-1.0.0.apk <serial>
 - 版本：**v1.0.0（versionCode 1）**
 - 分发包：`dist/bobo-1.0.0.apk`
 - SHA-256：`20b7ed93c1fc2377ba3587b479b1c98bd5c2f33e06a7b2bda296b84e5a035629`
-- Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
+- 本地 Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
+
+## GitHub Actions 自动编译与 Release
+
+工作流：`.github/workflows/android-release.yml`（Android Build & Release）
+
+| 触发 | 行为 |
+| --- | --- |
+| push `main` / Pull Request | 自动编译 `assembleRelease`，APK 与 `.sha256` 作为 Actions artifact 上传（保留 30 天），不发布 Release |
+| push tag `v*`（如 `v1.0.0`） | 编译后在 GitHub Releases 创建/更新对应 tag 的 Release，上传 `bobo-<versionName>.apk` 与 `.sha256` |
+| 手动 `workflow_dispatch` | 只编译并上传 artifact；填写 `tag`（如 `v1.0.0`）则同时发布 Release |
+
+工作流环境：Ubuntu + JDK 17 + Android SDK Platform 36 / Build-Tools 36.0.0，使用 `gradlew assembleRelease`；版本号从 `app/build.gradle` 的 `versionName`/`versionCode` 读取，APK 命名为 `bobo-${versionName}.apk`。
+
+**正式发布签名（推荐）**：在仓库 Settings → Secrets and variables → Actions 配置以下 4 个 Secret，工作流会用它们解码并使用稳定发布密钥签名；未配置时回退到临时 debug 签名（签名每次不同，不能覆盖升级已有安装）：
+
+| Secret | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | 发布 keystore（JKS/PKCS12）的 base64 文本，例如 `base64 -i release.jks \| tr -d '\n'` |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore 密码 |
+| `ANDROID_KEY_ALIAS` | 密钥别名 |
+| `ANDROID_KEY_PASSWORD` | key 密码 |
+
+本地也可以用同样的环境变量触发发布签名：
+
+```bash
+ANDROID_KEYSTORE_PATH=/path/to/release.jks \
+ANDROID_KEYSTORE_PASSWORD=*** \
+ANDROID_KEY_ALIAS=bobo \
+ANDROID_KEY_PASSWORD=*** \
+./gradlew assembleRelease
+```
+
+发版步骤：
+
+```bash
+# 1. 确认 app/build.gradle 中 versionName/versionCode 已更新并提交
+# 2. 推送 main 触发普通构建
+git push origin main
+# 3. 准备正式发布时再推送 tag（会触发 GitHub Release）
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+> 当前仓库尚未配置远程，也未创建/推送 tag；以上 push 命令仅作流程说明，不会自动执行。
 
 ## 代码结构
 

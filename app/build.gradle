@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+// Optional release signing for CI/local release builds.
+// Set ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and
+// ANDROID_KEY_PASSWORD to sign with a stable release key; otherwise fall back
+// to the local debug keystore (same as before).
+def releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+def releaseKeystoreFile = releaseKeystorePath ? file(releaseKeystorePath) : null
+def useReleaseSigning = releaseKeystoreFile != null && releaseKeystoreFile.exists()
+
 android {
     namespace 'com.bobo.app'
     compileSdk 36
@@ -14,10 +22,21 @@ android {
         versionName "1.0.0"
     }
 
+    signingConfigs {
+        if (useReleaseSigning) {
+            release {
+                storeFile releaseKeystoreFile
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig useReleaseSigning ? signingConfigs.release : signingConfigs.debug
         }
     }
 
