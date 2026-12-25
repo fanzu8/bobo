@@ -1,27 +1,29 @@
-# 波波（bobo）· 隔音效果检测
+English | [简体中文](README.zh-CN.md)
 
-把手机或 Mac 变成声学信号发生器与示波器：发射测试音、接收并锁相分析，用来检测隔音效果和观察声学信号。支持 Android 与 macOS（Apple Silicon）。
+# bobo · Sound Insulation Test
 
-| 发射 TX | 接收 RX |
+Turn a phone or Mac into an acoustic signal generator and oscilloscope: transmit test tones, receive and lock-in analyze them to measure sound insulation and inspect acoustic signals. Supports Android and macOS (Apple Silicon).
+
+| Transmit TX | Receive RX |
 | --- | --- |
-| <img src="docs/screenshot-tx.png" width="350" alt="发射 TX"> | <img src="docs/screenshot-rx.png" width="350" alt="接收 RX"> |
+| <img src="docs/screenshot-tx.png" width="350" alt="Transmit TX"> | <img src="docs/screenshot-rx.png" width="350" alt="Receive RX"> |
 
-## 用途
+## Uses
 
-- **隔音效果检测**：自动记录稳定基线，对比隔音前后或不同位置的电平差（Δ dB）
-- **声学实验与教学**：发射单频信号，观察恢复出的正弦、三角波、方波或锯齿波
-- **音频设备测试**：扬声器、麦克风、耳机、房间环境噪声与低频哼声等快速测试
-- **单机环回**：只有一台设备时也能同时收发，快速验证和做隔音对比
+- **Sound insulation testing**: automatically record a stable baseline and compare level differences (Δ dB) before/after insulation or across positions
+- **Acoustic experiments & teaching**: transmit a single-frequency tone and observe the recovered sine, triangle, square, or sawtooth waveform
+- **Audio device testing**: quick checks for speakers, microphones, headphones, room noise, low-frequency hum, etc.
+- **Single-device loopback**: transmit and receive on one device to verify quickly or compare isolation
 
-## 功能
+## Features
 
-- **发射 TX**：20–20000 Hz，正弦/三角/方波/锯齿波，频率自定义或预设，幅度 0–100%；默认 `正弦 / 1024 Hz / 50%`
-- **接收 RX**：麦克风锁相接收；自动识别频率与波形并给出置信度，也可手动指定；默认全自动
-- **环回 LOOP**：本机同时发射与接收；上方手动设置发射参数，下方示波器自动检测接收频率与波形；默认 `正弦 / 1024 Hz / 30%`
-- **双轴示波器**：左轴显示恢复波形（FS），右轴显示 dBFS 电平趋势，趋势窗口 15 秒–24 小时
-- **隔音基线**：首个稳定窗口自动记录基线，支持手动输入、清除、重设；图内虚线与读数显示实时 `Δ dB`
-- **稳定判定**：连续 16 次读数内幅值波动 ≤1.2 dB、相位残差 ≤5° 时显示“已稳定”
-- **语言**：中文 / English，默认跟随系统；右上角切换按钮交叉显示另一种语言
-- **本地处理**：音频仅本机实时分析，不上传、不保存
+- **Transmit TX**: 20–20000 Hz, sine/triangle/square/sawtooth; custom or preset frequency; amplitude 0–100%; default `Sine / 1024 Hz / 50%`
+- **Receive RX**: microphone lock-in receiver; automatically detects frequency and waveform with confidence, or manual selection; fully automatic by default
+- **Loopback LOOP**: transmit and receive simultaneously on one device; top controls set transmit parameters manually, bottom scope auto-detects receive frequency and waveform; default `Sine / 1024 Hz / 30%`
+- **Dual-axis scope**: left axis shows recovered waveform (FS), right axis shows dBFS level trend; trend window 15 s–24 h
+- **Insulation baseline**: automatically records the first stable window as baseline, supports manual input, clear, and reset; dashed lines and readouts show real-time `Δ dB`
+- **Stability check**: shows "Locked" when amplitude peak-to-peak variation ≤1.2 dB and phase residual ≤5° over the last 16 readings
+- **Language**: Chinese / English, follows system by default; the top-right switch cross-displays the other language
+- **Local processing**: audio is analyzed in real time on-device; never uploaded or stored
 
-支持平台：Android 8.0+（`com.bobo.app`）与 macOS 11+ Apple Silicon（arm64）。
+Supported platforms: Android 8.0+ (`com.bobo.app`) and macOS 11+ Apple Silicon (arm64).
