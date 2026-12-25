@@ -239,7 +239,7 @@ public final class BoboDesktop extends JFrame {
     private void buildUi() {
         getContentPane().removeAll();
         getContentPane().setBackground(Ui.col(Ui.BG_TOP));
-        setTitle(Strings.get("app_name"));
+        setTitle(Strings.get("header_title"));
 
         rootPanel = new JPanel();
         rootPanel.setLayout(new BoxLayout(rootPanel, BoxLayout.Y_AXIS));
@@ -287,7 +287,7 @@ public final class BoboDesktop extends JFrame {
         topRow.setOpaque(false);
         topRow.setAlignmentX(Component.LEFT_ALIGNMENT);
         topRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
-        JLabel title = Ui.label(Strings.get("app_name"), 25, Ui.TEXT, true);
+        JLabel title = Ui.label(Strings.get("header_title"), 25, Ui.TEXT, true);
         topRow.add(title, BorderLayout.WEST);
 
         // Cross-display language button: Chinese page -> "EN ▾", English page -> "中文 ▾".

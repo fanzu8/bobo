@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">bobo</string>
+    <string name="header_title">bobo</string>
     <string name="header_subtitle">Signal generator / scope · isolation test</string>
     <string name="tab_tx">TX  Transmit</string>
     <string name="tab_rx">RX  Receive</string>

@@ -6,7 +6,7 @@
 | --- | --- |
 | ![发射 TX](docs/screenshot-tx.png) | ![接收 RX](docs/screenshot-rx.png) |
 
-> 界面预览（macOS 版；Android 版与 macOS 版布局与功能保持一致）。
+> 界面预览（Android 真机 ANA-AN00；RX 显示自动识别、自动基线 `−57.6 dBFS` 与 `Δ1.0 dB`）。左侧 TX 为默认 `正弦 / 1024 Hz / 50%`。
 
 ---
 
@@ -46,9 +46,9 @@ desktop/uninstall-mac.sh
 | 自动检测/锁相 | 内置喇叭+麦克风 LOOP：自动锁定 `1024 Hz`、波形正弦、置信度 `83`；稳定指标 `幅值 0.01 dB · 相位残差 0.0°`，`已稳定` |
 | 自动基线 | LOOP 与 RX（外部 1024 Hz 声源）均自动记录基线（约 `−35.x dBFS`），显示 `Δx.x dB`；RX 频率字段 `自动 · 1024 Hz`、波形字段 `自动 · 正弦` |
 | 停止环回（修复） | 停止操作改为后台线程关闭音频线，按钮立即显示 `停止中…` 并禁用；完成后恢复 `开始环回` / `● 待机`；连续双击停止不会触发重新开始（修复 LOOP 停不下来/卡顿后重开） |
-| 双语/界面 | 中文 `波波` / 右上 `EN ▾`，英文 `bobo` / 右上 `中文 ▾`；TX/RX/LOOP 三模式与布局正常 |
+| 双语/界面 | 中文顶部 `隔音效果检测` / 右上 `EN ▾`，英文 `bobo` / 右上 `中文 ▾`；TX/RX/LOOP 三模式与布局正常 |
 | 打包 | `bobo.app` 启动正常；`Contents/Runtime/bin/java` 与可执行环境为 arm64 Mach-O；`Info.plist` 含 `NSMicrophoneUsageDescription`；DMG 生成成功 |
-| 包校验 | `dist/mac/bobo-mac-arm64-1.0.0.dmg`（29 MB）SHA-256 `c03f525bb09161412ba280dc577fa48f5bd417b9137620e528078274fb2ffc8b`（本地构建产物，未提交 Git） |
+| 包校验 | `dist/mac/bobo-mac-arm64-1.0.0.dmg`（29 MB）SHA-256 `86be2a1ca60dd8a360cbfb946eb66e7de908b0acf372b1b48b839063520261cd`（本地构建产物，未提交 Git） |
 
 ---
 
@@ -56,7 +56,7 @@ desktop/uninstall-mac.sh
 
 - **版本重置**：`versionCode 7 → 1`、`versionName 1.0.6 → 1.0.0`；当前发布包为 `dist/bobo-1.0.0.apk`
 - 该包已包含 v1.0.1–v1.0.6 的全部改动：
-  - 中文 App 名 `波波`（英文 `bobo`）；右上角语言按钮交叉显示（中文页 `EN ▾` / 英文页 `中文 ▾`）
+  - 中文 App 图标名 `波波`（英文 `bobo`）；App 内顶部标题中文为 **`隔音效果检测`**（英文 `bobo`）；右上角语言按钮交叉显示（中文页 `EN ▾` / 英文页 `中文 ▾`）
   - 接收读数行加宽幅值列，置信度/电平右移，长幅值不换行
   - 默认发射 `正弦 / 1024 Hz / 50%`；RX 检测全自动；LOOP `正弦 / 1024 Hz / 30%` 且示波器自动检测
   - RX 与 LOOP 均支持自动首稳基线、基线虚线、实时 Δ 与手动基线/清除
@@ -69,7 +69,7 @@ desktop/uninstall-mac.sh
 | 项目 | 结果 |
 | --- | --- |
 | 安装/校验 | 卸载旧包后全新安装 `dist/bobo-1.0.0.apk` 成功；`versionCode=1`、`versionName=1.0.0`；手机内 APK SHA-256 与发布包一致 |
-| 安装包 | `dist/bobo-1.0.0.apk`（2.1 MB）SHA-256 `20b7ed93c1fc2377ba3587b479b1c98bd5c2f33e06a7b2bda296b84e5a035629` |
+| 安装包 | `dist/bobo-1.0.0.apk`（2.1 MB）SHA-256 `2ba356f909e7a8580f5acd12aab155f97332c5580b84905621796e88a0baa101` |
 | 稳定性 | 无崩溃、无音频占用；当前仅安装 `com.bobo.app`；Mac 音量保持 6% |
 
 ---
@@ -195,7 +195,7 @@ desktop/uninstall-mac.sh
 ## v1.0.0 改动：项目与 App 改名为 bobo（新应用 ID）
 
 - **仓库名 / 项目名**：`freq-dect` → **`bobo`**（项目目录 `/Users/jj/Desktop/Open-Source/open/bobo`；`settings.gradle` 的 `rootProject.name = "bobo"`）
-- **App 名**：中英文均改为 **`bobo`**（`res/values/strings.xml` 与 `res/values-zh/strings.xml` 的 `app_name` = `bobo`；界面顶部标题显示 `bobo`，副标题保留“声学信号发生器 / 示波器 · 隔音测试”）
+- **App 名**：中英文均改为 **`bobo`**（`res/values/strings.xml` 与 `res/values-zh/strings.xml` 的 `app_name` = `bobo`）；后续中文版本图标名为 `波波`、App 内顶部标题为 `隔音效果检测`，英文均为 `bobo`，副标题保留“声学信号发生器 / 示波器 · 隔音测试”
 - **Android 包名 / 应用 ID**：
   - `namespace` 与 `applicationId`：`com.freqdect.app` → **`com.bobo.app`**
   - Java 包目录：`app/src/main/java/com/freqdect/app/` → **`app/src/main/java/com/bobo/app/`**，所有 `package` 声明同步更新
@@ -1080,7 +1080,7 @@ scripts/clean-install.sh dist/bobo-1.0.0.apk <serial>
 
 - 版本：**v1.0.0（versionCode 1）**
 - 分发包：`dist/bobo-1.0.0.apk`
-- SHA-256：`20b7ed93c1fc2377ba3587b479b1c98bd5c2f33e06a7b2bda296b84e5a035629`
+- SHA-256：`2ba356f909e7a8580f5acd12aab155f97332c5580b84905621796e88a0baa101`
 - 本地 Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## GitHub Actions 自动编译与 Release

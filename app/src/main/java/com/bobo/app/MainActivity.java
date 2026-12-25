@@ -315,7 +315,7 @@ public class MainActivity extends Activity {
         header.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout titleCol = new LinearLayout(this);
         titleCol.setOrientation(LinearLayout.VERTICAL);
-        TextView title = Ui.textView(this, getString(R.string.app_name), 23, Ui.TEXT, true);
+        TextView title = Ui.textView(this, getString(R.string.header_title), 23, Ui.TEXT, true);
         titleCol.addView(title);
         TextView subtitle = Ui.textView(this, getString(R.string.header_subtitle), 12, Ui.MUTED, false);
         titleCol.addView(subtitle, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
