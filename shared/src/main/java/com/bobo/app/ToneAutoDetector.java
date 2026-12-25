@@ -27,10 +27,10 @@ import java.util.Locale;
 public final class ToneAutoDetector {
 
     public static final int WAVE_UNKNOWN = -1;
-    public static final int WAVE_SINE = Waveforms.SINE;
-    public static final int WAVE_TRIANGLE = Waveforms.TRIANGLE;
-    public static final int WAVE_SQUARE = Waveforms.SQUARE;
-    public static final int WAVE_SAWTOOTH = Waveforms.SAWTOOTH;
+    public static final int WAVE_SINE = 0;
+    public static final int WAVE_TRIANGLE = 1;
+    public static final int WAVE_SQUARE = 2;
+    public static final int WAVE_SAWTOOTH = 3;
 
     private static final int WINDOW_SIZE = 16384; // ~341 ms at 48 kHz
     private static final int FFT_SIZE = 32768;    // 2x zero padding, ~1.46 Hz bins at 48 kHz

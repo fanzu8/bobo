@@ -14,6 +14,12 @@ android {
     namespace 'com.bobo.app'
     compileSdk 36
 
+    sourceSets {
+        main {
+            java.srcDirs += ['../shared/src/main/java']
+        }
+    }
+
     defaultConfig {
         applicationId "com.bobo.app"
         minSdk 26

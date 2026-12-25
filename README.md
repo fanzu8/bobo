@@ -5,6 +5,47 @@
 
 ---
 
+## macOS（Apple Silicon / M 系列芯片）版
+
+- **支持范围**：macOS 11+，**仅 Apple Silicon（arm64：M1/M2/M3/M4…）**，不支持 Intel Mac
+- **实现位置**：`desktop/`（Java + Swing 界面 + Java Sound 48 kHz 单声道 16-bit 音频）
+  - 复用 `shared/src/main/java/com/bobo/app/ToneAutoDetector.java`（JTransforms FFT + Commons Math Median + 谐波模板 softmax）
+  - 锁相接收使用 IIRJ 4 阶 Butterworth 2.5 Hz，参数与 Android 版一致
+  - 三种模式、示波器/趋势图、自动频率/波形检测、自动首稳基线、Δ dB、语言切换、1 秒提示、偏好持久化均与 Android 版一致
+  - 默认值：TX `正弦 / 1024 Hz / 50%`；RX 检测全自动；LOOP `正弦 / 1024 Hz / 30%` + 示波器自动检测
+  - 偏好保存于 `~/Library/Application Support/bobo/prefs.properties`
+- **运行/构建（需在 M 芯片 Mac 上）**：
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+# 直接运行调试
+./gradlew -p desktop run
+# 打包 bobo.app + DMG（arm64，内置 jlink 运行时）
+desktop/package-mac.sh
+# 清理全部本地数据/设置（默认卸载 /Applications/bobo.app）
+desktop/uninstall-mac.sh
+```
+
+- **产出物**（构建产物，已加入 `.gitignore`，不随仓库提交）：
+  - `dist/mac/bobo.app`
+  - `dist/mac/bobo-mac-arm64-1.0.0.dmg`（约 29 MB）
+- **签名/分发**：当前为 ad-hoc 本地签名，仅适合本机使用；发给其他 Mac 需要 Apple Developer Program 的 Developer ID Application 证书签名并公证（notarization），否则 Gatekeeper 会提示未验证开发者（可右键打开或移除 quarantine 后运行，但正式分发应做公证）；上架 Mac App Store 另需 App Store 分发配置
+- **卸载清理**：`desktop/uninstall-mac.sh` 会删除 App 和 `~/Library/Application Support/bobo`，包括语言、频率、波形、幅度等所有旧设置
+- **麦克风权限**：首次在 RX / LOOP 模式启动音频时，macOS 会弹出麦克风授权提示（app 的 `Info.plist` 已配置 `NSMicrophoneUsageDescription`）；需在系统设置中允许 `bobo`
+- **测试注意**：测试 LOOP 时请保持较低的 Mac 系统音量（本次测试保持 6%）；`desktop/package-mac.sh` 需要带 jmods 的完整 JDK 17+ 做 jlink（Android Studio JBR 缺 jmods，脚本会自动找 `~/.gradle/jdks` 下的 Temurin 17）
+
+**macOS 实测（MacBook Air，arm64，macOS 15.6.1；系统音量保持 6%）：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 自动检测/锁相 | 内置喇叭+麦克风 LOOP：自动锁定 `1024 Hz`、波形正弦、置信度 `83`；稳定指标 `幅值 0.01 dB · 相位残差 0.0°`，`已稳定` |
+| 自动基线 | LOOP 与 RX（外部 1024 Hz 声源）均自动记录基线（约 `−35.x dBFS`），显示 `Δx.x dB`；RX 频率字段 `自动 · 1024 Hz`、波形字段 `自动 · 正弦` |
+| 双语/界面 | 中文 `波波` / 右上 `EN ▾`，英文 `bobo` / 右上 `中文 ▾`；TX/RX/LOOP 三模式与布局正常 |
+| 打包 | `bobo.app` 启动正常；`Contents/Runtime/bin/java` 与可执行环境为 arm64 Mach-O；`Info.plist` 含 `NSMicrophoneUsageDescription`；DMG 生成成功 |
+| 包校验 | `dist/mac/bobo-mac-arm64-1.0.0.dmg`（29 MB）SHA-256 `3a07a0d6356f164d204d0d09a87b80322415320f335f0625088fb42a25332e47`（本地构建产物，未提交 Git） |
+
+---
+
 ## v1.0.0 当前发布版本：版本号重置为 1.0.0
 
 - **版本重置**：`versionCode 7 → 1`、`versionName 1.0.6 → 1.0.0`；当前发布包为 `dist/bobo-1.0.0.apk`
