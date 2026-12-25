@@ -1,7 +1,29 @@
-# 波波（bobo）· 声波测试台（v1.0.6）
+# 波波（bobo）· 声波测试台（v1.0.0）
 
 **波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.0 当前发布版本：版本号重置为 1.0.0
+
+- **版本重置**：`versionCode 7 → 1`、`versionName 1.0.6 → 1.0.0`；当前发布包为 `dist/bobo-1.0.0.apk`
+- 该包已包含 v1.0.1–v1.0.6 的全部改动：
+  - 中文 App 名 `波波`（英文 `bobo`）；右上角语言按钮交叉显示（中文页 `EN ▾` / 英文页 `中文 ▾`）
+  - 接收读数行加宽幅值列，置信度/电平右移，长幅值不换行
+  - 默认发射 `正弦 / 1024 Hz / 50%`；RX 检测全自动；LOOP `正弦 / 1024 Hz / 30%` 且示波器自动检测
+  - RX 与 LOOP 均支持自动首稳基线、基线虚线、实时 Δ 与手动基线/清除
+  - 基线确认提示缩短为 1 秒
+  - `allowBackup=false` + 备份/迁移排除规则，卸载即彻底清理全部数据与旧设置；`scripts/clean-install.sh` 一键干净安装
+- 之前 1.0.1–1.0.6 为内部迭代记录；后续正式发版从 1.0.0 开始重新编号
+
+**v1.0.0 实测（ANA-AN00，Android 12；`scripts/clean-install.sh` 全新安装；麦克风权限已授予）：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 安装/校验 | 卸载旧包后全新安装 `dist/bobo-1.0.0.apk` 成功；`versionCode=1`、`versionName=1.0.0`；手机内 APK SHA-256 与发布包一致 |
+| 安装包 | `dist/bobo-1.0.0.apk`（2.1 MB）SHA-256 `20b7ed93c1fc2377ba3587b479b1c98bd5c2f33e06a7b2bda296b84e5a035629` |
+| 稳定性 | 无崩溃、无音频占用；当前仅安装 `com.bobo.app`；Mac 音量保持 6% |
 
 ---
 
@@ -1006,12 +1028,12 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 # 覆盖安装（保留设置）
 adb install -r app/build/outputs/apk/release/app-release.apk
 # 彻底清理旧数据后全新安装（推荐测试默认值/旧设置异常时）
-scripts/clean-install.sh dist/bobo-1.0.6.apk <serial>
+scripts/clean-install.sh dist/bobo-1.0.0.apk <serial>
 ```
 
-- 版本：**v1.0.6（versionCode 7）**
-- 分发包：`dist/bobo-1.0.6.apk`
-- SHA-256：`d288a3d42c9287e13181d261647e67ffff80711eb1b65f1dfaa15efcd8ca4aaa`
+- 版本：**v1.0.0（versionCode 1）**
+- 分发包：`dist/bobo-1.0.0.apk`
+- SHA-256：`20b7ed93c1fc2377ba3587b479b1c98bd5c2f33e06a7b2bda296b84e5a035629`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构
