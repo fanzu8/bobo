@@ -1,7 +1,27 @@
-# 波波（bobo）· 声波测试台（v1.0.2）
+# 波波（bobo）· 声波测试台（v1.0.3）
 
 **波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.3 改动：默认发射改为正弦 1024 Hz；接收/环回检测全部自动
+
+- **默认发射**：`DEFAULT_FREQ` `1234 Hz → 1024 Hz`，默认波形保持正弦；TX 默认 `正弦 / 1024 Hz / 50%`
+- **默认检测**：RX 默认频率“自动” + 波形“自动”（`autoDetect=true`、`rxWaveMode=RX_WAVE_AUTO`）；LOOP 的示波器检测始终为自动频率 + 自动波形（选峰限定在 TX 频率附近），顶部波形/频率/输出幅度仍为手动发射设置
+- **环回默认**：`正弦 / 1024 Hz / 30%`，底部示波器自动检测锁定的频率与波形
+- **版本与分发包**：`versionCode 4` / `versionName 1.0.3`；`dist/bobo-1.0.3.apk`
+- 清除 App 数据后以上为初始默认值；用户手动改过的频率/波形/检测模式仍会保存
+
+**v1.0.3 实测（HUAWEI CLT-AL00，Android 9；release 安装后清除数据并授权麦克风；系统媒体音量 1/15；Mac 音量保持 6%）：**
+
+| 项目 | 结果 |
+| --- | --- |
+| TX 默认 | `波波`；`正弦 / 1024 Hz / 50%`；`开始发射` 正常 |
+| RX 默认 | 检测频率 `自动`、检测波形 `自动`、示波器频率读数 `自动`；`开始接收` 待机正常 |
+| LOOP 默认 | 顶部 `正弦 / 1024 Hz`、`输出幅度为系统音量的 30%`；底部检测频率/波形自动；`开始环回` 待机正常 |
+| 版本校验 | `versionCode=4`、`versionName=1.0.3`；手机内 APK SHA-256 与发布包一致；无崩溃、无音频占用 |
+| 发布包 | `dist/bobo-1.0.3.apk`（2.1 MB）SHA-256 `440b12b9a1fb4585225c6fb9ed12f284eb6975ed87d6efdba8cd2c249d69b58f` |
 
 ---
 
@@ -926,9 +946,9 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-- 版本：**v1.0.2（versionCode 3）**
-- 分发包：`dist/bobo-1.0.2.apk`
-- SHA-256：`0c02ab103cc4b944ef38b48e936271cf783b4bff8d55a895798c65ec84513496`
+- 版本：**v1.0.3（versionCode 4）**
+- 分发包：`dist/bobo-1.0.3.apk`
+- SHA-256：`440b12b9a1fb4585225c6fb9ed12f284eb6975ed87d6efdba8cd2c249d69b58f`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构

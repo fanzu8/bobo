@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
 
     private static final int MIN_FREQ = 20;
     private static final int MAX_FREQ = 20000;
-    private static final int DEFAULT_FREQ = 1234;
+    private static final int DEFAULT_FREQ = 1024;
     private static final int[] FREQ_PRESETS = {100, 250, 500, 1000, 2000, 4000, 8000, 12000, 16000};
     private static final int MAX_AMP = 100;
     private static final int DEFAULT_TX_AMP = 50;
