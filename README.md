@@ -1,7 +1,25 @@
-# bobo · 声波测试台（v1.0.1）
+# 波波（bobo）· 声波测试台（v1.0.2）
 
-**bobo** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
+**波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.2 改动：中文名改为“波波”，小程序名定为“隔音效果检测”
+
+- **Android App 名称**：中文 `波波`（`values-zh/strings.xml` 的 `app_name`），英文保持 `bobo`（`values/strings.xml` 的 `app_name`）；界面顶部标题、桌面图标名称随语言切换显示为 `波波` / `bobo`
+- **项目/仓库/包名不变**：Gradle 项目、目录、可执行名仍为 `bobo`；Android 应用 ID 仍为 `com.bobo.app`
+- **微信小程序名称**：定为 **`隔音效果检测`**（后续小程序工程名称与小程序后台名称使用此名；尚未开始小程序开发）
+- **版本与分发包**：`versionCode 3` / `versionName 1.0.2`；`dist/bobo-1.0.2.apk`
+
+**v1.0.2 实测（HUAWEI CLT-AL00，Android 9；release 覆盖安装；系统媒体音量 1/15；Mac 音量保持 6%）：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 中文名称 | 界面顶部标题显示 `波波`，桌面应用名称为 `波波` |
+| 英文名称 | 切换 `EN` 后界面顶部标题显示 `bobo` |
+| 兼容性 | 覆盖安装成功；`versionCode=3`、`versionName=1.0.2`；默认 TX `正弦 / 1234 Hz / 50%`；无崩溃、无音频占用 |
+| 发布包 | `dist/bobo-1.0.2.apk`（2.1 MB）SHA-256 `0c02ab103cc4b944ef38b48e936271cf783b4bff8d55a895798c65ec84513496`，与手机内 APK 一致 |
 
 ---
 
@@ -908,9 +926,9 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-- 版本：**v1.0.1（versionCode 2）**
-- 分发包：`dist/bobo-1.0.1.apk`
-- SHA-256：`b48c39e5fac20d079317530dd75a7ff39795f534e4035a22ef9c011c23dd719e`
+- 版本：**v1.0.2（versionCode 3）**
+- 分发包：`dist/bobo-1.0.2.apk`
+- SHA-256：`0c02ab103cc4b944ef38b48e936271cf783b4bff8d55a895798c65ec84513496`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构
