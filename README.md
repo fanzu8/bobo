@@ -1,7 +1,29 @@
-# 波波（bobo）· 声波测试台（v1.0.3）
+# 波波（bobo）· 声波测试台（v1.0.4）
 
 **波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.4 改动：卸载/重装彻底清除全部数据与旧设置
+
+- **关闭系统备份/迁移恢复**：`AndroidManifest.xml` 设置 `android:allowBackup="false"`、`android:fullBackupContent="false"`、`android:dataExtractionRules="@xml/data_extraction_rules"`；`data_extraction_rules.xml` 对云备份和设备迁移排除 `sharedpref / file / database / root / external` 及设备加密存储全部域
+- 这样卸载 App 后，`bobo_prefs` 等所有本地设置彻底删除，不会在重装/换机时被旧设置恢复
+- **新增清理安装脚本**：`scripts/clean-install.sh [apk] [serial]`
+  - 先卸载 `com.bobo.app`（不使用 `-k`）及旧包 `com.freqdect.app`，验证包已移除
+  - 清理 `/sdcard/Android/data/com.bobo.app`、`/sdcard/Android/data/com.freqdect.app`
+  - 再全新安装并授予麦克风权限，确保所有旧设置被清空
+- **版本与分发包**：`versionCode 5` / `versionName 1.0.4`；`dist/bobo-1.0.4.apk`
+- 应用内保存设置的行为不变（重装/升级保留设置是有意行为；需要干净状态时使用脚本或先卸载）
+
+**v1.0.4 实测（HUAWEI CLT-AL00，Android 9；release 安装后清除数据并授权麦克风；系统媒体音量 1/15；Mac 音量保持 6%）：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 清理安装 | `scripts/clean-install.sh dist/bobo-1.0.4.apk D5F0218504002939` 卸载 `com.bobo.app` 成功，安装成功，仅剩 `com.bobo.app`；旧包 `com.freqdect.app` 不存在 |
+| 备份策略 | `aapt2 dump xmltree` 校验 APK：`allowBackup=false`、`fullBackupContent=false`、`dataExtractionRules` 指向排除全部本地数据的规则 |
+| 版本校验 | `versionCode=5`、`versionName=1.0.4`；手机内 APK SHA-256 与发布包一致；麦克风权限已授予；无崩溃、无音频占用 |
+| 发布包 | `dist/bobo-1.0.4.apk`（2.1 MB）SHA-256 `1fe52b75252e2a938799588238a903ba42c31419b646a4d4a5fcee5bb6d43e43` |
 
 ---
 
@@ -943,12 +965,15 @@ implementation 'com.github.wendykierp:JTransforms:3.2'
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew assembleDebug
 ./gradlew assembleRelease
+# 覆盖安装（保留设置）
 adb install -r app/build/outputs/apk/release/app-release.apk
+# 彻底清理旧数据后全新安装（推荐测试默认值/旧设置异常时）
+scripts/clean-install.sh dist/bobo-1.0.4.apk <serial>
 ```
 
-- 版本：**v1.0.3（versionCode 4）**
-- 分发包：`dist/bobo-1.0.3.apk`
-- SHA-256：`440b12b9a1fb4585225c6fb9ed12f284eb6975ed87d6efdba8cd2c249d69b58f`
+- 版本：**v1.0.4（versionCode 5）**
+- 分发包：`dist/bobo-1.0.4.apk`
+- SHA-256：`1fe52b75252e2a938799588238a903ba42c31419b646a4d4a5fcee5bb6d43e43`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构
