@@ -234,8 +234,10 @@ public class MainActivity extends Activity {
     }
 
     private String languageButtonText() {
+        // Cross display: show the OTHER language the user can switch to.
+        // Chinese page -> "EN ▾"; English page -> "中文 ▾".
         String shortLabel = getString(AppLocale.isChinese(this)
-                ? R.string.lang_short_zh : R.string.lang_short_en);
+                ? R.string.lang_short_en : R.string.lang_short_zh);
         return getString(R.string.lang_button_format, shortLabel);
     }
 

@@ -1,7 +1,27 @@
-# 波波（bobo）· 声波测试台（v1.0.4）
+# 波波（bobo）· 声波测试台（v1.0.5）
 
 **波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.5 改动：右上角语言按钮改为交叉显示
+
+- 旧行为：按钮显示当前语言（中文页 `中文 ▾` / 英文页 `EN ▾`）
+- 新行为：按钮显示**可切换到的另一种语言**，即交叉显示：
+  - 中文页面：右上角显示 **`EN ▾`**（点击切到 English）
+  - 英文页面：右上角显示 **`中文 ▾`**（点击切回中文）
+- 语言选择弹窗、选中状态、持久化与跟随系统逻辑不变
+- **版本与分发包**：`versionCode 6` / `versionName 1.0.5`；`dist/bobo-1.0.5.apk`
+
+**v1.0.5 实测：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 安装/校验 | 已覆盖安装到 ANA-AN00（Android 12）成功；`versionCode=6`、`versionName=1.0.5`；手机内 APK SHA-256 与发布包一致；麦克风权限已授予 |
+| 标题与默认值 | 中文页标题 `波波`、默认 TX `正弦 / 1024 Hz / 50%` 保持；无崩溃、无音频占用 |
+| 发布包 | `dist/bobo-1.0.5.apk`（2.1 MB）SHA-256 `118df70497af38ec0235617d903b8c589f721b395a858302872720aae46fd735` |
+| 备注 | ANA-AN00 安装后处于锁屏状态，交叉显示按钮待解锁后人工确认；CLT-AL00 当前未连接，连接后可覆盖安装 |
 
 ---
 
@@ -968,12 +988,12 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 # 覆盖安装（保留设置）
 adb install -r app/build/outputs/apk/release/app-release.apk
 # 彻底清理旧数据后全新安装（推荐测试默认值/旧设置异常时）
-scripts/clean-install.sh dist/bobo-1.0.4.apk <serial>
+scripts/clean-install.sh dist/bobo-1.0.5.apk <serial>
 ```
 
-- 版本：**v1.0.4（versionCode 5）**
-- 分发包：`dist/bobo-1.0.4.apk`
-- SHA-256：`1fe52b75252e2a938799588238a903ba42c31419b646a4d4a5fcee5bb6d43e43`
+- 版本：**v1.0.5（versionCode 6）**
+- 分发包：`dist/bobo-1.0.5.apk`
+- SHA-256：`118df70497af38ec0235617d903b8c589f721b395a858302872720aae46fd735`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构
