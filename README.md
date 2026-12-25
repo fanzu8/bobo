@@ -40,9 +40,10 @@ desktop/uninstall-mac.sh
 | --- | --- |
 | 自动检测/锁相 | 内置喇叭+麦克风 LOOP：自动锁定 `1024 Hz`、波形正弦、置信度 `83`；稳定指标 `幅值 0.01 dB · 相位残差 0.0°`，`已稳定` |
 | 自动基线 | LOOP 与 RX（外部 1024 Hz 声源）均自动记录基线（约 `−35.x dBFS`），显示 `Δx.x dB`；RX 频率字段 `自动 · 1024 Hz`、波形字段 `自动 · 正弦` |
+| 停止环回（修复） | 停止操作改为后台线程关闭音频线，按钮立即显示 `停止中…` 并禁用；完成后恢复 `开始环回` / `● 待机`；连续双击停止不会触发重新开始（修复 LOOP 停不下来/卡顿后重开） |
 | 双语/界面 | 中文 `波波` / 右上 `EN ▾`，英文 `bobo` / 右上 `中文 ▾`；TX/RX/LOOP 三模式与布局正常 |
 | 打包 | `bobo.app` 启动正常；`Contents/Runtime/bin/java` 与可执行环境为 arm64 Mach-O；`Info.plist` 含 `NSMicrophoneUsageDescription`；DMG 生成成功 |
-| 包校验 | `dist/mac/bobo-mac-arm64-1.0.0.dmg`（29 MB）SHA-256 `3a07a0d6356f164d204d0d09a87b80322415320f335f0625088fb42a25332e47`（本地构建产物，未提交 Git） |
+| 包校验 | `dist/mac/bobo-mac-arm64-1.0.0.dmg`（29 MB）SHA-256 `c03f525bb09161412ba280dc577fa48f5bd417b9137620e528078274fb2ffc8b`（本地构建产物，未提交 Git） |
 
 ---
 

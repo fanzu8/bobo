@@ -89,6 +89,7 @@ public final class BoboDesktop extends JFrame {
 
     private boolean txRunning = false;
     private boolean rxRunning = false;
+    private boolean actionBusy = false;
 
     // RX runtime state
     private long rxSession = 0;
@@ -659,6 +660,14 @@ public final class BoboDesktop extends JFrame {
 
     private void updateActionButton() {
         if (actionButton == null) return;
+        actionButton.setEnabled(true);
+        if (actionBusy) {
+            actionButton.setEnabled(false);
+            actionButton.setText(Strings.isZh() ? "停止中…" : "Stopping…");
+            actionButton.setSolid(Ui.STOP_BG, Ui.STOP_PRESSED, Ui.STOP_TEXT, 0xFF4B2A33, 16);
+            actionButton.repaint();
+            return;
+        }
         if (mode == MODE_TX) {
             if (txRunning) styleStopAction(Strings.get("tx_stop"));
             else {
@@ -906,6 +915,7 @@ public final class BoboDesktop extends JFrame {
     // ---------------------------------------------------------------------------------------------
 
     private void onActionClick() {
+        if (actionBusy) return;
         if (mode == MODE_TX) {
             if (txRunning) stopTx(); else startTx();
         } else if (mode == MODE_RX) {
@@ -1192,14 +1202,39 @@ public final class BoboDesktop extends JFrame {
             return;
         }
         txRunning = true;
+        actionBusy = false;
+        actionButton.setEnabled(true);
         updateActionButton();
         updateWaveformUi();
     }
 
-    private void stopTx() {
-        engine.stopTx();
-        txRunning = false;
+    /**
+     * Stops run off the EDT (with the action button disabled until done) so a
+     * slow audio-line close can never freeze the UI or turn a double-click into
+     * stop-then-restart.
+     */
+    private void runStopAsync(String name, Runnable stopWork) {
+        actionBusy = true;
         updateActionButton();
+        Thread t = new Thread(() -> {
+            try {
+                stopWork.run();
+            } catch (Throwable ignored) {
+            } finally {
+                SwingUtilities.invokeLater(() -> {
+                    actionBusy = false;
+                    updateActionButton();
+                });
+            }
+        }, name);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void stopTx() {
+        if (actionBusy) return;
+        txRunning = false;
+        runStopAsync("bobo-stop-tx", engine::stopTx);
     }
 
     private void startRx() {
@@ -1215,6 +1250,7 @@ public final class BoboDesktop extends JFrame {
             return;
         }
         rxRunning = true;
+        actionBusy = false;
         rxHasReading = false;
         resetStability();
         beginBaselineSession();
@@ -1260,6 +1296,7 @@ public final class BoboDesktop extends JFrame {
             return;
         }
         rxRunning = true;
+        actionBusy = false;
         rxHasReading = false;
         resetStability();
         beginBaselineSession();
@@ -1310,6 +1347,7 @@ public final class BoboDesktop extends JFrame {
 
     private void failRxStart(String message) {
         rxRunning = false;
+        actionBusy = false;
         rxHasReading = false;
         resetStability();
         resetManualWaveform();
@@ -1347,9 +1385,7 @@ public final class BoboDesktop extends JFrame {
         Ui.toast(this, message, 2600);
     }
 
-    private void stopRx() {
-        rxSession++;
-        engine.stopRx();
+    private void uiAfterRxStopped() {
         rxRunning = false;
         rxHasReading = false;
         resetStability();
@@ -1359,16 +1395,28 @@ public final class BoboDesktop extends JFrame {
         updateStabilityText();
         if (clipWarn != null) clipWarn.setVisible(false);
         setRxStatus(RX_IDLE);
-        updateActionButton();
         updateFrequencyFields();
         updateAutoUi();
         showWaitingForReading();
         updateSourceInfo();
     }
 
+    private void stopRx() {
+        if (actionBusy) return;
+        rxSession++;
+        uiAfterRxStopped();
+        runStopAsync("bobo-stop-rx", engine::stopRx);
+    }
+
     private void stopLoop() {
-        stopRx();
-        stopTx();
+        if (actionBusy) return;
+        rxSession++;
+        uiAfterRxStopped();
+        txRunning = false;
+        runStopAsync("bobo-stop-loop", () -> {
+            engine.stopRx();
+            engine.stopTx();
+        });
     }
 
     private void stopAllAudio() {
@@ -1377,6 +1425,7 @@ public final class BoboDesktop extends JFrame {
         engine.stopTx();
         txRunning = false;
         rxRunning = false;
+        actionBusy = false;
         rxHasReading = false;
         resetStability();
         resetManualWaveform();
