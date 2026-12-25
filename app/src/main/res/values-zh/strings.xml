@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">bobo</string>
+    <string name="header_subtitle">声学信号发生器 / 示波器 · 隔音测试</string>
+    <string name="tab_tx">发射  TX</string>
+    <string name="tab_rx">接收  RX</string>
+    <string name="tab_loop">环回</string>
+
+    <string name="language_title">语言 / Language</string>
+    <string name="lang_zh">中文</string>
+    <string name="lang_en">English</string>
+    <string name="lang_short_zh">中文</string>
+    <string name="lang_short_en">EN</string>
+    <string name="lang_button_format">%1$s ▾</string>
+
+    <string name="wave_sine">正弦</string>
+    <string name="wave_triangle">三角</string>
+    <string name="wave_square">方波</string>
+    <string name="wave_sawtooth">锯齿</string>
+    <string name="wave_sine_full">正弦</string>
+    <string name="wave_triangle_full">三角波</string>
+    <string name="wave_square_full">方波</string>
+    <string name="wave_sawtooth_full">锯齿波</string>
+
+    <string name="tx_freq_tip">建议 800–1500 Hz：自动识别更准确</string>
+    <string name="hint_tx">提示：幅度 0–100%；三角/方波/锯齿波为限带合成，高频谐波会减少。请勿长时间贴近耳朵。</string>
+    <string name="hint_rx">检测设置：波形与检测频率默认都是“自动”，下拉顺序为 自动 / 自定义 / 预设。示波器按检测到的波形类型显示 正弦/三角波/方波/锯齿波（正交锁定 + IIRJ 4 阶巴特沃斯窄带滤波，−3 dB 通带约 ±2.5 Hz）；也可在波形下拉里手动指定显示形状。幅值与 dBFS 始终按锁定基波计算（dBFS = 20·log10(幅值/√2)，非校准声压级）。稳定判定：最近 16 次读数内幅值峰峰波动 ≤1.2 dB、相位残差 ≤5° 时显示“已稳定”。</string>
+    <string name="hint_loop">环回模式：本机同时发射与接收。上方波形/频率/输出幅度为发射设置（手动选择）；下方示波器自动检测接收频率与波形并显示恢复波形。默认输出幅度为系统音量的 30%，若担心信号过强，请调低输出幅度或系统音量。做隔音测试时，建议用另一台手机开接收端、本机开环回或发射端。</string>
+    <string name="amp_prefix_tx">幅度为系统音量的</string>
+    <string name="amp_prefix_loop">输出幅度为系统音量的</string>
+    <string name="label_waveform">波形</string>
+    <string name="label_frequency">频率</string>
+    <string name="label_detected_frequency">检测频率</string>
+    <string name="label_output_amplitude">输出幅度</string>
+    <string name="label_loop_amplitude">环回输出幅度</string>
+
+    <string name="tx_start">开始发射</string>
+    <string name="tx_stop">停止发射</string>
+    <string name="rx_start">开始接收</string>
+    <string name="rx_stop">停止接收</string>
+    <string name="loop_start">开始环回</string>
+    <string name="loop_stop">停止环回</string>
+    <string name="tx_failed_format">发射失败：%1$s</string>
+    <string name="loop_tx_failed_format">环回发射失败：%1$s</string>
+    <string name="rx_failed_format">接收失败：%1$s</string>
+
+    <string name="scope_title_rx">示波器</string>
+    <string name="scope_title_loop">示波器</string>
+    <string name="status_idle">● 待机</string>
+    <string name="status_settling">● 稳定中…</string>
+    <string name="status_unstable">● 波动偏大</string>
+    <string name="status_locked">● 已稳定</string>
+    <string name="status_error">● 异常</string>
+    <string name="readout_freq">频率(Hz)</string>
+    <string name="readout_amp">幅值(FS)</string>
+    <string name="readout_conf">置信度(%)</string>
+    <string name="readout_db">电平(dBFS)</string>
+
+    <string name="stability_waiting">稳定判定：等待开始</string>
+    <string name="stability_waiting_auto">稳定判定：等待自动识别</string>
+    <string name="stability_sampling_format">稳定判定：采样中 %1$d/%2$d</string>
+    <string name="stability_metrics_format">稳定指标：幅值 %1$.2f dB · 相位残差 %2$.1f°</string>
+    <string name="clip_warning">输入过载：请降低环回/发射幅度或拉远距离</string>
+
+    <string name="field_auto">自动</string>
+    <string name="field_auto_detecting">自动识别中…</string>
+    <string name="field_auto_value_format">自动 · %1$s</string>
+    <string name="field_custom_ellipsis">自定义…</string>
+    <string name="field_custom_current_format">自定义…（当前 %1$d Hz）</string>
+    <string name="field_custom_value_format">自定义 · %1$s</string>
+    <string name="freq_value_format">%1$d Hz</string>
+
+    <string name="wave_menu_title">选择波形</string>
+    <string name="freq_menu_title">选择频率</string>
+    <string name="trend_window_button_format">窗口 %1$s ▾</string>
+    <string name="trend_window_title">趋势窗口</string>
+    <string name="cancel">取消</string>
+    <string name="ok">确定</string>
+    <string name="custom_wave_title">自定义波形（手动指定示波器形状）</string>
+    <string name="custom_freq_title">自定义频率（20–20000 Hz）</string>
+    <string name="custom_freq_hint">20 – 20000</string>
+    <string name="custom_freq_invalid">请输入 20 – 20000 之间的频率</string>
+    <string name="window_15s">15 秒</string>
+    <string name="window_30s">30 秒</string>
+    <string name="window_1m">1 分钟</string>
+    <string name="window_2m">2 分钟</string>
+    <string name="window_5m">5 分钟</string>
+    <string name="window_10m">10 分钟</string>
+    <string name="window_30m">30 分钟</string>
+    <string name="window_1h">1 小时</string>
+    <string name="window_2h">2 小时</string>
+    <string name="window_4h">4 小时</string>
+    <string name="window_6h">6 小时</string>
+    <string name="window_8h">8 小时</string>
+    <string name="window_12h">12 小时</string>
+    <string name="window_24h">24 小时</string>
+
+    <string name="baseline_record">记录基线</string>
+    <string name="baseline_reset">重设基线</string>
+    <string name="clear">清除</string>
+    <string name="baseline_info_none">未设基线</string>
+    <string name="baseline_info_auto_format">自动基线 %1$s dBFS</string>
+    <string name="baseline_info_manual_format">手动基线 %1$s dBFS</string>
+    <string name="baseline_recorded_format">已记录基线：%1$s dBFS</string>
+    <string name="baseline_toast_start_first">请先开始接收</string>
+    <string name="baseline_toast_auto_wait">自动识别尚未锁定频率，请稍候</string>
+    <string name="baseline_toast_not_stable">幅值/相位波动仍偏大，等待“已稳定”后再记录基线</string>
+    <string name="chart_baseline_format">基线 %1$s</string>
+    <string name="delta_format">Δ%1$s dB</string>
+    <string name="baseline_manual_input">手动输入</string>
+    <string name="baseline_manual_title">手动输入基线（dBFS）</string>
+    <string name="baseline_manual_hint">例如 -52.2</string>
+    <string name="baseline_manual_invalid">请输入 -140 到 0 之间的 dBFS 值</string>
+    <string name="baseline_manual_set_format">已设置手动基线：%1$s dBFS</string>
+    <string name="source_none">音频源：尚未启动</string>
+    <string name="source_line_format">音频源：%1$s · %2$d Hz · 16-bit</string>
+    <string name="source_mic_failed_format">麦克风启动失败：%1$s</string>
+    <string name="source_error_format">接收异常：%1$s</string>
+    <string name="source_permission_needed">需要麦克风权限才能开始接收/环回</string>
+
+    <string name="perm_title">需要麦克风权限</string>
+    <string name="perm_message">接收端与环回模式需要使用麦克风采集声音。请到系统设置中允许本应用使用麦克风，然后返回重试。</string>
+    <string name="perm_settings">去设置</string>
+    <string name="perm_denied_toast">需要麦克风权限才能开始接收/环回</string>
+
+    <string name="dropdown_desc_format">%1$s：%2$s，点击展开选项</string>
+
+    <string name="scope_rec_sine">恢复正弦</string>
+    <string name="scope_rec_triangle">恢复三角波</string>
+    <string name="scope_rec_square">恢复方波</string>
+    <string name="scope_rec_sawtooth">恢复锯齿波</string>
+    <string name="scope_legend_format">%1$s · 3 周期 = %2$s</string>
+    <string name="scope_trend_legend">电平 dBFS</string>
+    <string name="scope_empty">开始后显示目标频率恢复波形</string>
+
+    <string name="tx_preview_running_format">正在发射 · %1$d Hz · %2$s</string>
+    <string name="tx_preview_idle_format">波形预览 · 未发射 · %1$d Hz · %2$s</string>
+
+    <string name="tx_err_unsupported">设备不支持所需的音频输出格式</string>
+    <string name="tx_err_create_format">无法创建音频输出：%1$s</string>
+    <string name="tx_err_init">音频输出初始化失败</string>
+    <string name="tx_err_focus">无法获取音频焦点（可能正在通话）</string>
+    <string name="tx_err_play_format">无法开始播放：%1$s</string>
+    <string name="tx_err_write_format">音频输出写入失败（错误码 %1$d）</string>
+    <string name="tx_err_loop_format">音频输出异常：%1$s</string>
+    <string name="tx_err_interrupted">音频被其他应用占用，已停止发射</string>
+
+    <string name="rx_err_rate_format">采样率 %1$d Hz 不受支持</string>
+    <string name="rx_err_record_init">AudioRecord 未初始化</string>
+    <string name="rx_err_record_state">麦克风未能进入录音状态</string>
+    <string name="rx_err_start_failed_format">无法启动麦克风录音（%1$s）</string>
+    <string name="rx_err_start_failed">无法启动麦克风录音</string>
+    <string name="rx_err_read_format">麦克风读取失败（错误码 %1$d）</string>
+    <string name="rx_err_loop_format">接收线程异常：%1$s</string>
+    <string name="source_unprocessed">UNPROCESSED（未处理）</string>
+    <string name="source_voice_recognition">VOICE_RECOGNITION（语音识别）</string>
+    <string name="source_mic">MIC（默认）</string>
+</resources>

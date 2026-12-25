@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">bobo</string>
+    <string name="header_subtitle">Signal generator / scope · isolation test</string>
+    <string name="tab_tx">TX  Transmit</string>
+    <string name="tab_rx">RX  Receive</string>
+    <string name="tab_loop">LOOP</string>
+
+    <string name="language_title">Language / 语言</string>
+    <string name="lang_zh">中文</string>
+    <string name="lang_en">English</string>
+    <string name="lang_short_zh">中文</string>
+    <string name="lang_short_en">EN</string>
+    <string name="lang_button_format">%1$s ▾</string>
+
+    <string name="wave_sine">Sine</string>
+    <string name="wave_triangle">Triangle</string>
+    <string name="wave_square">Square</string>
+    <string name="wave_sawtooth">Saw</string>
+    <string name="wave_sine_full">Sine wave</string>
+    <string name="wave_triangle_full">Triangle wave</string>
+    <string name="wave_square_full">Square wave</string>
+    <string name="wave_sawtooth_full">Sawtooth wave</string>
+
+    <string name="tx_freq_tip">Suggested 800–1500 Hz for best auto-recognition accuracy</string>
+    <string name="hint_tx">Tip: amplitude is independently adjustable 0–100%. Triangle/square/sawtooth are band-limited and lose harmonics at high frequencies. Do not hold close to your ear for long.</string>
+    <string name="hint_rx">Detection: waveform and frequency both default to Auto; dropdown order is Auto / Custom / Presets. The scope draws sine, triangle, square or sawtooth according to the detected waveform (quadrature lock-in + IIRJ 4th-order Butterworth, −3 dB passband about ±2.5 Hz); you can also force the scope shape manually under Waveform. Amplitude and dBFS always refer to the locked fundamental (dBFS = 20·log10(amplitude/√2), not calibrated SPL). Stability: amplitude peak-to-peak ≤1.2 dB and phase residual ≤5° over the last 16 readings → Locked.</string>
+    <string name="hint_loop">Loopback: this phone transmits and receives simultaneously. The top waveform/frequency/amplitude controls are the transmitter settings (manual); the oscilloscope below auto-detects the received frequency and waveform and draws the recovered waveform. Default output amplitude is 30% of system volume; lower it or the system volume if the signal is too strong. For isolation tests, use a second phone as receiver and this phone in Loopback or TX.</string>
+    <string name="amp_prefix_tx">Amplitude (% of system volume)</string>
+    <string name="amp_prefix_loop">Output amplitude (% of system volume)</string>
+    <string name="label_waveform">Waveform</string>
+    <string name="label_frequency">Frequency</string>
+    <string name="label_detected_frequency">Detected frequency</string>
+    <string name="label_output_amplitude">Output amplitude</string>
+    <string name="label_loop_amplitude">Loopback output amplitude</string>
+
+    <string name="tx_start">Start TX</string>
+    <string name="tx_stop">Stop TX</string>
+    <string name="rx_start">Start RX</string>
+    <string name="rx_stop">Stop RX</string>
+    <string name="loop_start">Start loopback</string>
+    <string name="loop_stop">Stop loopback</string>
+    <string name="tx_failed_format">TX failed: %1$s</string>
+    <string name="loop_tx_failed_format">Loopback TX failed: %1$s</string>
+    <string name="rx_failed_format">Receive failed: %1$s</string>
+
+    <string name="scope_title_rx">Oscilloscope</string>
+    <string name="scope_title_loop">Oscilloscope</string>
+    <string name="status_idle">● Idle</string>
+    <string name="status_settling">● Stabilizing…</string>
+    <string name="status_unstable">● Fluctuating</string>
+    <string name="status_locked">● Locked</string>
+    <string name="status_error">● Error</string>
+    <string name="readout_freq">Freq (Hz)</string>
+    <string name="readout_amp">Amp (FS)</string>
+    <string name="readout_conf">Conf. (%)</string>
+    <string name="readout_db">Level (dBFS)</string>
+
+    <string name="stability_waiting">Stability: waiting to start</string>
+    <string name="stability_waiting_auto">Stability: waiting for auto-detect</string>
+    <string name="stability_sampling_format">Stability: sampling %1$d/%2$d</string>
+    <string name="stability_metrics_format">Stability: amplitude %1$.2f dB · phase residual %2$.1f°</string>
+    <string name="clip_warning">Input overload: lower loopback/TX amplitude or move away</string>
+
+    <string name="field_auto">Auto</string>
+    <string name="field_auto_detecting">Auto-detecting…</string>
+    <string name="field_auto_value_format">Auto · %1$s</string>
+    <string name="field_custom_ellipsis">Custom…</string>
+    <string name="field_custom_current_format">Custom… (current %1$d Hz)</string>
+    <string name="field_custom_value_format">Custom · %1$s</string>
+    <string name="freq_value_format">%1$d Hz</string>
+
+    <string name="wave_menu_title">Choose waveform</string>
+    <string name="freq_menu_title">Choose frequency</string>
+    <string name="trend_window_button_format">Window %1$s ▾</string>
+    <string name="trend_window_title">Trend window</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="custom_wave_title">Custom waveform (force scope shape)</string>
+    <string name="custom_freq_title">Custom frequency (20–20000 Hz)</string>
+    <string name="custom_freq_hint">20 – 20000</string>
+    <string name="custom_freq_invalid">Enter a frequency between 20 and 20000</string>
+    <string name="window_15s">15 s</string>
+    <string name="window_30s">30 s</string>
+    <string name="window_1m">1 min</string>
+    <string name="window_2m">2 min</string>
+    <string name="window_5m">5 min</string>
+    <string name="window_10m">10 min</string>
+    <string name="window_30m">30 min</string>
+    <string name="window_1h">1 h</string>
+    <string name="window_2h">2 h</string>
+    <string name="window_4h">4 h</string>
+    <string name="window_6h">6 h</string>
+    <string name="window_8h">8 h</string>
+    <string name="window_12h">12 h</string>
+    <string name="window_24h">24 h</string>
+
+    <string name="baseline_record">Record</string>
+    <string name="baseline_reset">Reset</string>
+    <string name="clear">Clear</string>
+    <string name="baseline_info_none">No baseline</string>
+    <string name="baseline_info_auto_format">Auto %1$s dBFS</string>
+    <string name="baseline_info_manual_format">Manual %1$s dBFS</string>
+    <string name="baseline_recorded_format">Baseline recorded: %1$s dBFS</string>
+    <string name="baseline_toast_start_first">Start receiving first</string>
+    <string name="baseline_toast_auto_wait">Auto-detect has not locked the frequency yet; please wait</string>
+    <string name="baseline_toast_not_stable">Amplitude/phase still fluctuating; wait for Locked before recording baseline</string>
+    <string name="chart_baseline_format">Baseline %1$s</string>
+    <string name="delta_format">Δ%1$s dB</string>
+    <string name="baseline_manual_input">Input</string>
+    <string name="baseline_manual_title">Enter baseline (dBFS)</string>
+    <string name="baseline_manual_hint">e.g. -52.2</string>
+    <string name="baseline_manual_invalid">Enter a value between -140 and 0 dBFS</string>
+    <string name="baseline_manual_set_format">Manual baseline set: %1$s dBFS</string>
+    <string name="source_none">Audio source: not started</string>
+    <string name="source_line_format">Audio source: %1$s · %2$d Hz · 16-bit</string>
+    <string name="source_mic_failed_format">Microphone start failed: %1$s</string>
+    <string name="source_error_format">Receive error: %1$s</string>
+    <string name="source_permission_needed">Microphone permission is required to receive / use loopback</string>
+
+    <string name="perm_title">Microphone permission required</string>
+    <string name="perm_message">Receiving and loopback need microphone access. Allow microphone access for this app in system settings, then come back and retry.</string>
+    <string name="perm_settings">Open settings</string>
+    <string name="perm_denied_toast">Microphone permission is required to receive / use loopback</string>
+
+    <string name="dropdown_desc_format">%1$s: %2$s, tap to choose</string>
+
+    <string name="scope_rec_sine">Sine</string>
+    <string name="scope_rec_triangle">Triangle</string>
+    <string name="scope_rec_square">Square</string>
+    <string name="scope_rec_sawtooth">Sawtooth</string>
+    <string name="scope_legend_format">%1$s · 3 cycles = %2$s</string>
+    <string name="scope_trend_legend">Level dBFS</string>
+    <string name="scope_empty">Start to show recovered waveform</string>
+
+    <string name="tx_preview_running_format">Transmitting · %1$d Hz · %2$s</string>
+    <string name="tx_preview_idle_format">Waveform preview · idle · %1$d Hz · %2$s</string>
+
+    <string name="tx_err_unsupported">The required audio output format is not supported</string>
+    <string name="tx_err_create_format">Unable to create audio output: %1$s</string>
+    <string name="tx_err_init">Audio output initialization failed</string>
+    <string name="tx_err_focus">Unable to get audio focus (a call may be in progress)</string>
+    <string name="tx_err_play_format">Unable to start playback: %1$s</string>
+    <string name="tx_err_write_format">Audio output write failed (code %1$d)</string>
+    <string name="tx_err_loop_format">Audio output error: %1$s</string>
+    <string name="tx_err_interrupted">Audio was taken over by another app; TX stopped</string>
+
+    <string name="rx_err_rate_format">Sample rate %1$d Hz is not supported</string>
+    <string name="rx_err_record_init">AudioRecord was not initialized</string>
+    <string name="rx_err_record_state">Microphone did not enter the recording state</string>
+    <string name="rx_err_start_failed_format">Unable to start microphone recording (%1$s)</string>
+    <string name="rx_err_start_failed">Unable to start microphone recording</string>
+    <string name="rx_err_read_format">Microphone read failed (code %1$d)</string>
+    <string name="rx_err_loop_format">Receiver thread error: %1$s</string>
+    <string name="source_unprocessed">UNPROCESSED (raw)</string>
+    <string name="source_voice_recognition">VOICE_RECOGNITION (voice)</string>
+    <string name="source_mic">MIC (default)</string>
+</resources>

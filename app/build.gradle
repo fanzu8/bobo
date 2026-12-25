@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bobo.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.bobo.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Streaming IIR filter library (Butterworth / Bessel / Chebyshev); brings Apache Commons Math.
+    implementation 'uk.me.berndporr:iirj:1.7'
+    // Pure-Java FFT library used by the automatic frequency / waveform detector.
+    implementation 'com.github.wendykierp:JTransforms:3.2'
+}
