@@ -1,7 +1,25 @@
-# 波波（bobo）· 声波测试台（v1.0.5）
+# 波波（bobo）· 声波测试台（v1.0.6）
 
 **波波（bobo）** 把手机变成一台**声学信号发生器 + 示波器**：发射端喇叭发单频信号，接收端麦克风锁定设定频率，并按检测/选择的波形类型用示波器样式显示恢复出的正弦、三角波、方波或锯齿波。三模式：发射 TX / 接收 RX / 环回（中文标签“环回”，英文标签 `LOOP`，单机同时收发）。
 
+
+---
+
+## v1.0.6 改动：基线确认弹窗缩短为 1 秒
+
+- `记录基线` 的 `已记录基线：x dBFS` 提示由系统 `Toast.LENGTH_SHORT`（约 2 秒）改为显示 **1 秒后主动取消**
+- 手动输入基线的 `已设置手动基线：x dBFS` 提示同样缩短为 1 秒，保持基线操作反馈一致
+- 其它错误/等待提示时长不变
+- **版本与分发包**：`versionCode 7` / `versionName 1.0.6`；`dist/bobo-1.0.6.apk`
+
+**v1.0.6 实测：**
+
+| 项目 | 结果 |
+| --- | --- |
+| 实现 | `showBaselineToast()` 使用 `Toast` + `mainHandler.postDelayed(toast::cancel, 1000L)`，`记录基线` 与手动基线确认提示共用 |
+| 安装/校验 | 已覆盖安装到 ANA-AN00（Android 12）；`versionCode=7`、`versionName=1.0.6`；APK SHA-256 一致；麦克风权限已授予；无崩溃、无音频占用 |
+| 发布包 | `dist/bobo-1.0.6.apk`（2.1 MB）SHA-256 `d288a3d42c9287e13181d261647e67ffff80711eb1b65f1dfaa15efcd8ca4aaa` |
+| 备注 | ANA-AN00 当前锁屏，弹出 1 秒效果待解锁后人工确认；CLT-AL00 未连接 |
 
 ---
 
@@ -988,12 +1006,12 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 # 覆盖安装（保留设置）
 adb install -r app/build/outputs/apk/release/app-release.apk
 # 彻底清理旧数据后全新安装（推荐测试默认值/旧设置异常时）
-scripts/clean-install.sh dist/bobo-1.0.5.apk <serial>
+scripts/clean-install.sh dist/bobo-1.0.6.apk <serial>
 ```
 
-- 版本：**v1.0.5（versionCode 6）**
-- 分发包：`dist/bobo-1.0.5.apk`
-- SHA-256：`118df70497af38ec0235617d903b8c589f721b395a858302872720aae46fd735`
+- 版本：**v1.0.6（versionCode 7）**
+- 分发包：`dist/bobo-1.0.6.apk`
+- SHA-256：`d288a3d42c9287e13181d261647e67ffff80711eb1b65f1dfaa15efcd8ca4aaa`
 - Release 使用本机 Android Debug 证书签名，仅本地安装测试用。
 
 ## 代码结构

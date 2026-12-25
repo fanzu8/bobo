@@ -2263,9 +2263,15 @@ public class MainActivity extends Activity {
             rxAttenText.setVisibility(View.GONE);
         }
         if (showToast) {
-            Toast.makeText(this, getString(R.string.baseline_manual_set_format, formatDb(baselineDb)),
-                    Toast.LENGTH_SHORT).show();
+            showBaselineToast(getString(R.string.baseline_manual_set_format, formatDb(baselineDb)));
         }
+    }
+
+    /** Baseline confirmation toasts are dismissed after 1 s instead of the system ~2 s short duration. */
+    private void showBaselineToast(CharSequence text) {
+        final Toast toast = Toast.makeText(this, text, Toast.LENGTH_SHORT);
+        toast.show();
+        mainHandler.postDelayed(toast::cancel, 1000L);
     }
 
     private void showManualBaselineDialog() {
@@ -2331,7 +2337,7 @@ public class MainActivity extends Activity {
         scopeView.setBaseline(baselineDb);
         updateBaselineUi();
         updateAttenUi(rxLastDb);
-        Toast.makeText(this, getString(R.string.baseline_recorded_format, formatDb(baselineDb)), Toast.LENGTH_SHORT).show();
+        showBaselineToast(getString(R.string.baseline_recorded_format, formatDb(baselineDb)));
     }
 
     private void clearBaseline() {
