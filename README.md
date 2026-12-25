@@ -1079,15 +1079,23 @@ scripts/clean-install.sh dist/bobo-1.0.0.apk <serial>
 
 ## GitHub Actions 自动编译与 Release
 
-工作流：`.github/workflows/android-release.yml`（Android Build & Release）
+工作流：`.github/workflows/android-release.yml`（Android & macOS Build & Release）
 
 | 触发 | 行为 |
 | --- | --- |
-| push `main` / Pull Request | 自动编译 `assembleRelease`，APK 与 `.sha256` 作为 Actions artifact 上传（保留 30 天），不发布 Release |
-| push tag `v*`（如 `v1.0.0`） | 编译后在 GitHub Releases 创建/更新对应 tag 的 Release，上传 `bobo-<versionName>.apk` 与 `.sha256` |
-| 手动 `workflow_dispatch` | 只编译并上传 artifact；填写 `tag`（如 `v1.0.0`）则同时发布 Release |
+| push `main` / Pull Request | 并行编译 Android APK + macOS arm64 DMG，分别作为 Actions artifact 上传（保留 30 天），不发布 Release |
+| push tag `v*`（如 `v1.0.0`） | Android / macOS 两个任务都成功后，在 GitHub Releases 创建/更新对应 tag 的 Release，上传 `bobo-<versionName>.apk`、`.sha256`、`bobo-mac-arm64-<versionName>.dmg` 与 `.sha256` |
+| 手动 `workflow_dispatch` | 只编译并上传两个 artifact；填写 `tag`（如 `v1.0.0`）则同时发布 Release |
 
-工作流环境：Ubuntu + JDK 17 + Android SDK Platform 36 / Build-Tools 36.0.0，使用 `gradlew assembleRelease`；版本号从 `app/build.gradle` 的 `versionName`/`versionCode` 读取，APK 命名为 `bobo-${versionName}.apk`。
+工作流任务：
+
+| Job | Runner | 说明 |
+| --- | --- | --- |
+| `build` | `ubuntu-latest` | JDK 17 + Android SDK Platform 36 / Build-Tools 36.0.0；`gradlew assembleRelease`；版本号读取自 `app/build.gradle`；APK 命名为 `bobo-${versionName}.apk` |
+| `macos` | `macos-15`（Apple Silicon arm64 M1） | 校验 `uname -m == arm64`，JDK 17 Temurin，运行 `desktop/package-mac.sh` 生成 `bobo.app` + `bobo-mac-arm64-${versionName}.dmg`，校验证书/Info.plist/签名后上传 artifact；无需额外 Secret |
+| `release` | `ubuntu-latest` | 仅在 tag 或手动填写 tag 时运行；下载两个 artifact 一起发布到 GitHub Release |
+
+> macOS runner 当前使用 ad-hoc 签名（与本地打包一致）；发送给其他 Mac 仍需 Developer ID 签名 + 公证，CI 尚未接入 Apple 开发者证书/notary 凭据。
 
 **正式发布签名（推荐）**：在仓库 Settings → Secrets and variables → Actions 配置以下 4 个 Secret，工作流会用它们解码并使用稳定发布密钥签名；未配置时回退到临时 debug 签名（签名每次不同，不能覆盖升级已有安装）：
 

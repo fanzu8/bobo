@@ -1,4 +1,4 @@
-name: Android Build & Release
+name: Android & macOS Build & Release
 
 on:
   push:
@@ -97,9 +97,70 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  macos:
+    name: Build macOS arm64 DMG
+    runs-on: macos-15
+    timeout-minutes: 35
+    outputs:
+      version_name: ${{ steps.version.outputs.version_name }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Verify Apple Silicon runner
+        run: |
+          uname -m
+          test "$(uname -m)" = "arm64"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Read app version
+        id: version
+        run: |
+          VERSION_NAME=$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle | head -n1)
+          test -n "$VERSION_NAME"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "DMG will be bobo-mac-arm64-${VERSION_NAME}.dmg"
+
+      - name: Build and package macOS app
+        run: |
+          chmod +x desktop/package-mac.sh desktop/uninstall-mac.sh
+          desktop/package-mac.sh
+
+      - name: Prepare release files
+        run: |
+          VERSION="${{ steps.version.outputs.version_name }}"
+          rm -rf release-assets-mac
+          mkdir -p release-assets-mac
+          cp "dist/mac/bobo-mac-arm64-${VERSION}.dmg" "release-assets-mac/bobo-mac-arm64-${VERSION}.dmg"
+          (cd release-assets-mac && shasum -a 256 "bobo-mac-arm64-${VERSION}.dmg" > "bobo-mac-arm64-${VERSION}.dmg.sha256")
+          echo "--- verify packaged app ---"
+          file dist/mac/bobo.app/Contents/Runtime/bin/java
+          /usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' dist/mac/bobo.app/Contents/Info.plist
+          codesign --verify --deep --strict dist/mac/bobo.app
+          ls -lh release-assets-mac
+          cat release-assets-mac/*.sha256
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bobo-macos-arm64-${{ steps.version.outputs.version_name }}
+          path: |
+            release-assets-mac/bobo-mac-arm64-*.dmg
+            release-assets-mac/bobo-mac-arm64-*.dmg.sha256
+          if-no-files-found: error
+          retention-days: 30
+
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, macos]
     if: |
       (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
       (github.event_name == 'workflow_dispatch' && inputs.tag != '')
@@ -112,6 +173,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: bobo-apk-${{ needs.build.outputs.version_name }}
+          path: release-assets
+
+      - name: Download built macOS DMG
+        uses: actions/download-artifact@v4
+        with:
+          name: bobo-macos-arm64-${{ needs.macos.outputs.version_name }}
           path: release-assets
 
       - name: Publish GitHub Release
