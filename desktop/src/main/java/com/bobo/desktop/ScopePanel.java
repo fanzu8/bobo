@@ -3,6 +3,7 @@ package com.bobo.desktop;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Path2D;
+import java.awt.font.GlyphVector;
 import java.util.Locale;
 
 /** Dual-axis oscilloscope / dBFS trend panel matching the Android ScopeView. */
@@ -17,7 +18,7 @@ public final class ScopePanel extends JComponent {
 
     private static final int TREND_COLOR = 0xFF4ADE80;
     private static final int CURRENT_COLOR = 0xFF7DD3FC;
-    private static final int BASELINE_COLOR = 0xFFBAE6FD;
+    private static final int BASELINE_COLOR = Ui.BASELINE_COLOR;
 
     private static final double[] RANGES = {
             2.0, 1.5, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001,
@@ -332,11 +333,19 @@ public final class ScopePanel extends JComponent {
 
                 double delta = newestDb - baselineDb;
                 String dl = Strings.fmt("delta_format", String.format(Locale.US, "%.1f", Math.abs(delta)));
-                g2.setFont(Ui.font(15f, true));
-                g2.setColor(Ui.col(0xFFFF4D4F));
+                Font deltaFont = Ui.font(15f, true);
+                g2.setFont(deltaFont);
                 FontMetrics dfm = g2.getFontMetrics();
                 int dy = y + 19 <= bottom ? y + 19 : Math.max(top + 15, y - 7);
-                g2.drawString(dl, right - 2 - dfm.stringWidth(dl), dy);
+                float dx = right - 2 - dfm.stringWidth(dl);
+                // Dark outline behind the red delta label so it stays readable over curves.
+                GlyphVector gv = deltaFont.createGlyphVector(g2.getFontRenderContext(), dl);
+                java.awt.Shape outline = gv.getOutline(dx, dy);
+                g2.setColor(Ui.alpha(0xFF0C1521, 230));
+                g2.setStroke(new BasicStroke(3.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g2.draw(outline);
+                g2.setColor(Ui.col(Ui.DELTA_COLOR));
+                g2.fill(outline);
             }
         }
 

@@ -438,7 +438,7 @@ public final class BoboDesktop extends JFrame {
         confValue = addReadout(readoutRow, Strings.get("readout_conf"), Ui.TEXT, 1.04, 6);
         dbValue = addReadout(readoutRow, Strings.get("readout_db"), Ui.GOOD, 1.40, 6);
         JPanel dbCol = (JPanel) dbValue.getParent();
-        deltaValue = Ui.label("", 18, Ui.CURRENT_COLOR, true);
+        deltaValue = Ui.label("", 18, Ui.DELTA_COLOR, true);
         deltaValue.setVisible(false);
         deltaValue.setAlignmentX(Component.LEFT_ALIGNMENT);
         dbCol.add(Box.createVerticalStrut(1));
@@ -1641,7 +1641,7 @@ public final class BoboDesktop extends JFrame {
         double delta = db - baselineDb;
         deltaValue.setVisible(true);
         deltaValue.setText(Strings.fmt("delta_format", String.format(Locale.US, "%.1f", Math.abs(delta))));
-        deltaValue.setForeground(Ui.col(Ui.CURRENT_COLOR));
+        deltaValue.setForeground(Ui.col(Ui.DELTA_COLOR));
     }
 
     private void setManualBaseline(double value, boolean showToast) {

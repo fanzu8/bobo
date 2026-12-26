@@ -43,7 +43,8 @@ public final class Ui {
     public static final int STOP_BG = 0xFF2A1C21;
     public static final int STOP_PRESSED = 0xFF3A242C;
     public static final int STOP_TEXT = 0xFFFF8A8A;
-    public static final int BASELINE_COLOR = 0xFFBAE6FD;
+    public static final int BASELINE_COLOR = 0xFF94A3B8;
+    public static final int DELTA_COLOR = 0xFFFF4D4F;
     public static final int CURRENT_COLOR = 0xFF7DD3FC;
 
     private static final String FAMILY = pickFamily();

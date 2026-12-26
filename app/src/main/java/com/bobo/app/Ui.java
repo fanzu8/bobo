@@ -41,6 +41,8 @@ final class Ui {
     static final int DANGER = 0xFFFF6B6B;
     static final int DANGER_SOFT = 0xFF3A1D24;
     static final int GOOD = 0xFF4ADE80;
+    static final int DELTA_COLOR = 0xFFFF4D4F;
+    static final int BASELINE_COLOR = 0xFF94A3B8;
     static final int GOOD_SOFT = 0xFF123222;
     static final int STOP_BG = 0xFF2A1C21;
     static final int STOP_PRESSED = 0xFF3A242C;

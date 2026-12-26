@@ -156,7 +156,7 @@ public class MainActivity extends Activity {
 
     // Isolation baseline (auto first stable plateau or manual override)
     private static final int CURRENT_COLOR = 0xFF7DD3FC;   // real-time line + delta
-    private static final int BASELINE_COLOR = 0xFFBAE6FD;  // lighter baseline line / info
+    private static final int BASELINE_COLOR = Ui.BASELINE_COLOR;  // muted gray-blue baseline line / info
     private TextView rxBaselineInfo;
     private TextView rxManualBaselineBtn;
     private TextView rxBaselineBtn;
@@ -490,7 +490,7 @@ public class MainActivity extends Activity {
         rxScopeDb = addReadoutColumn(readoutRow, getString(R.string.readout_db), Ui.GOOD, 18, false, 1.40f, 6);
         LinearLayout dbCol = (LinearLayout) rxScopeDb.getParent();
         // Same font size as the level value (18sp), colour = real-time line colour.
-        rxAttenText = Ui.textView(this, "", 18, CURRENT_COLOR, true);
+        rxAttenText = Ui.textView(this, "", 18, Ui.DELTA_COLOR, true);
         rxAttenText.setVisibility(View.GONE);
         dbCol.addView(rxAttenText, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, Ui.dp(this, 1), 0, 0));
@@ -2219,8 +2219,8 @@ public class MainActivity extends Activity {
         rxAttenText.setVisibility(View.VISIBLE);
         rxAttenText.setText(getString(R.string.delta_format,
                 String.format(Locale.US, "%.1f", Math.abs(delta))));
-        // Colour of the real-time dashed line (brighter than the baseline line).
-        rxAttenText.setTextColor(CURRENT_COLOR);
+        // Delta is red everywhere (chart label + readout under level).
+        rxAttenText.setTextColor(Ui.DELTA_COLOR);
     }
 
     private void setManualBaseline(double value, boolean showToast) {

@@ -34,8 +34,8 @@ public class ScopeView extends View {
     private static final double DEFAULT_TREND_RATE_HZ = 11.72;
     private static final double MIN_TREND_SPAN_DB = 10.0;
     private static final int TREND_COLOR = 0xFF4ADE80;
-    private static final int CURRENT_COLOR = 0xFF7DD3FC;   // real-time dashed line / delta
-    private static final int BASELINE_COLOR = 0xFFBAE6FD;  // lighter baseline dashed line
+    private static final int CURRENT_COLOR = 0xFF7DD3FC;   // real-time dashed line
+    private static final int BASELINE_COLOR = Ui.BASELINE_COLOR;  // muted gray-blue baseline dashed line
 
     private static final double[] RANGES = {
             2.0, 1.5, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001,
@@ -58,6 +58,7 @@ public class ScopeView extends View {
     private final Paint currentLinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint baselineLabelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint nowLabelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint nowLabelHaloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path wavePath = new Path();
     private final Path trendPath = new Path();
 
@@ -153,11 +154,16 @@ public class ScopeView extends View {
         baselineLabelPaint.setColor(Ui.withAlpha(BASELINE_COLOR, 225));
         baselineLabelPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 
-        // Real-time delta label on the right of the plot: larger and red.
+        // Real-time delta label on the right of the plot: larger, red, with a dark halo.
         nowLabelPaint.setTextSize(Ui.sp(context, 15f));
-        nowLabelPaint.setColor(0xFFFF4D4F);
+        nowLabelPaint.setColor(Ui.DELTA_COLOR);
         nowLabelPaint.setTextAlign(Paint.Align.RIGHT);
         nowLabelPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        nowLabelHaloPaint.set(nowLabelPaint);
+        nowLabelHaloPaint.setStyle(Paint.Style.STROKE);
+        nowLabelHaloPaint.setStrokeWidth(dp(3.2f));
+        nowLabelHaloPaint.setStrokeJoin(Paint.Join.ROUND);
+        nowLabelHaloPaint.setColor(0xE60C1521);
     }
 
     private float dp(float v) {
@@ -457,6 +463,7 @@ public class ScopeView extends View {
                 if (nowLabelY > getHeight() - dp(3)) {
                     nowLabelY = newestLineY - dp(7);
                 }
+                canvas.drawText(deltaLabel, plotRight - dp(4), nowLabelY, nowLabelHaloPaint);
                 canvas.drawText(deltaLabel, plotRight - dp(4), nowLabelY, nowLabelPaint);
             }
 
