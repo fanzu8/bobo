@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">波波</string>
-    <string name="header_title">隔音效果检测</string>
+    <string name="header_title">音频收发隔音效果分析</string>
     <string name="header_subtitle">声学信号发生器 / 示波器 · 隔音测试</string>
     <string name="tab_tx">发射  TX</string>
     <string name="tab_rx">接收  RX</string>
