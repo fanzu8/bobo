@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -50,17 +49,6 @@ public class MainActivity extends Activity {
 
     private static final String TAG = "MainActivity";
     private static final int REQ_RECORD_AUDIO = 71;
-    private static final String PREFS = "bobo_prefs";
-    private static final String KEY_FREQ = "frequency_hz";
-    private static final String KEY_AMP = "amplitude_pct";
-    private static final String KEY_LOOP_AMP = "loop_amplitude_pct";
-    private static final String KEY_WAVEFORM = "waveform";
-    private static final String KEY_MODE = "mode";
-    private static final String KEY_RX_MODE_OLD = "rx_mode";
-    private static final String KEY_RX_AUTO_FREQ = "rx_auto_freq";
-    private static final String KEY_RX_WAVE_MODE = "rx_wave_mode";
-    private static final String KEY_RX_WAVE_MANUAL = "rx_wave_manual";
-    private static final String KEY_TREND_WINDOW = "trend_window_index";
 
     private static final int MIN_FREQ = 20;
     private static final int MAX_FREQ = 20000;
@@ -108,7 +96,6 @@ public class MainActivity extends Activity {
     };
     private static final int DEFAULT_TREND_WINDOW_INDEX = 1; // 30 s
 
-    private SharedPreferences prefs;
     private Handler mainHandler;
     private ToneTransmitter transmitter;
     private ToneReceiver receiver;
@@ -266,21 +253,17 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        frequencyHz = clampInt(prefs.getInt(KEY_FREQ, DEFAULT_FREQ), MIN_FREQ, MAX_FREQ);
-        amplitudePct = clampInt(prefs.getInt(KEY_AMP, DEFAULT_TX_AMP), 0, MAX_AMP);
-        loopAmpPct = clampInt(prefs.getInt(KEY_LOOP_AMP, DEFAULT_LOOP_AMP), 0, MAX_AMP);
-        waveform = Waveforms.clamp(prefs.getInt(KEY_WAVEFORM, Waveforms.SINE));
-        autoDetect = prefs.getBoolean(KEY_RX_AUTO_FREQ, true);
-        rxWaveMode = clampInt(prefs.getInt(KEY_RX_WAVE_MODE, RX_WAVE_AUTO), RX_WAVE_AUTO, RX_WAVE_CUSTOM);
-        rxManualWave = Waveforms.clamp(prefs.getInt(KEY_RX_WAVE_MANUAL, Waveforms.SINE));
-        trendWindowIndex = clampInt(prefs.getInt(KEY_TREND_WINDOW, DEFAULT_TREND_WINDOW_INDEX), 0, TREND_WINDOW_SECONDS.length - 1);
-
-        int savedMode = prefs.getInt(KEY_MODE, -1);
-        if (savedMode < MODE_TX || savedMode > MODE_LOOP) {
-            savedMode = prefs.getBoolean(KEY_RX_MODE_OLD, false) ? MODE_RX : MODE_TX;
-        }
-        mode = savedMode;
+        // No data is persisted: remove any legacy shared preferences and start from defaults.
+        deleteSharedPreferences(AppLocale.PREFS);
+        frequencyHz = DEFAULT_FREQ;
+        amplitudePct = DEFAULT_TX_AMP;
+        loopAmpPct = DEFAULT_LOOP_AMP;
+        waveform = Waveforms.SINE;
+        autoDetect = true;
+        rxWaveMode = RX_WAVE_AUTO;
+        rxManualWave = Waveforms.SINE;
+        trendWindowIndex = DEFAULT_TREND_WINDOW_INDEX;
+        mode = MODE_TX;
 
         mainHandler = new Handler(Looper.getMainLooper());
         transmitter = new ToneTransmitter(this);
@@ -776,10 +759,6 @@ public class MainActivity extends Activity {
         if (rxWaveMode != RX_WAVE_AUTO) {
             rxManualWave = Waveforms.clamp(manualWave);
         }
-        prefs.edit()
-                .putInt(KEY_RX_WAVE_MODE, rxWaveMode)
-                .putInt(KEY_RX_WAVE_MANUAL, rxManualWave)
-                .apply();
         updateSharedWaveField();
         updateAutoUi();
         refreshScopeWithLastReading();
@@ -903,7 +882,6 @@ public class MainActivity extends Activity {
             return;
         }
         waveform = clamped;
-        prefs.edit().putInt(KEY_WAVEFORM, waveform).apply();
         transmitter.setWaveform(waveform);
         updateWaveformUi();
     }
@@ -937,7 +915,6 @@ public class MainActivity extends Activity {
             return;
         }
         autoDetect = true;
-        prefs.edit().putBoolean(KEY_RX_AUTO_FREQ, true).apply();
         resetAutoState();
         resetManualWaveform();
         resetBaselineState();
@@ -960,7 +937,6 @@ public class MainActivity extends Activity {
             boolean wasAuto = autoDetect;
             if (wasAuto) {
                 autoDetect = false;
-                prefs.edit().putBoolean(KEY_RX_AUTO_FREQ, false).apply();
                 resetAutoState();
             }
             resetManualWaveform();
@@ -1398,7 +1374,6 @@ public class MainActivity extends Activity {
 
     private void setTrendWindowIndex(int index) {
         trendWindowIndex = clampInt(index, 0, TREND_WINDOW_SECONDS.length - 1);
-        prefs.edit().putInt(KEY_TREND_WINDOW, trendWindowIndex).apply();
         if (rxWindowButton != null) {
             rxWindowButton.setText(getString(R.string.trend_window_button_format,
                     trendWindowLabel(trendWindowIndex)));
@@ -1551,7 +1526,6 @@ public class MainActivity extends Activity {
             // Leaving LOOP: keep the manual transmitter frequency. Auto preference stays saved.
             if (mode == MODE_RX && autoDetect && autoLocked) {
                 frequencyHz = clampInt((int) Math.round(autoLockedFreq), MIN_FREQ, MAX_FREQ);
-                prefs.edit().putInt(KEY_FREQ, frequencyHz).apply();
             }
             resetAutoState();
             resetManualWaveform();
@@ -1560,7 +1534,6 @@ public class MainActivity extends Activity {
         stopAllAudio();
         resetBaselineState();
         mode = newMode;
-        prefs.edit().putInt(KEY_MODE, mode).apply();
         applyModeVisibility();
         updateTabs();
         if (mode != MODE_TX) {
@@ -1597,7 +1570,6 @@ public class MainActivity extends Activity {
 
     private void setTxAmplitude(int percent) {
         amplitudePct = clampInt(percent, 0, MAX_AMP);
-        prefs.edit().putInt(KEY_AMP, amplitudePct).apply();
         if (txRunning && mode == MODE_TX) {
             transmitter.setAmplitude(amplitudePct);
         }
@@ -1616,7 +1588,6 @@ public class MainActivity extends Activity {
 
     private void setLoopAmplitude(int percent) {
         loopAmpPct = clampInt(percent, 0, MAX_AMP);
-        prefs.edit().putInt(KEY_LOOP_AMP, loopAmpPct).apply();
         if (txRunning && mode == MODE_LOOP) {
             transmitter.setAmplitude(loopAmpPct);
         }
@@ -2367,7 +2338,6 @@ public class MainActivity extends Activity {
         int clamped = clampInt(hz, MIN_FREQ, MAX_FREQ);
         boolean changed = clamped != frequencyHz;
         frequencyHz = clamped;
-        prefs.edit().putInt(KEY_FREQ, frequencyHz).apply();
         updateFrequencyFields();
         transmitter.setFrequency(frequencyHz);
         if (!changed && !force) {

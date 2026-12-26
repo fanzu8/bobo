@@ -24,6 +24,7 @@ Turn a phone or Mac into an acoustic signal generator and oscilloscope: transmit
 - **Insulation baseline**: automatically records the first stable window as baseline, supports manual input, clear, and reset; dashed lines and readouts show real-time `Δ dB`
 - **Stability check**: shows "Locked" when amplitude peak-to-peak variation ≤1.2 dB and phase residual ≤5° over the last 16 readings
 - **Language**: Chinese / English, follows system by default; the top-right switch cross-displays the other language
+- **No saved data**: no settings or history are stored; every launch starts from defaults (TX `Sine / 1024 Hz / 50%`, RX fully automatic, language follows system)
 - **Local processing**: audio is analyzed in real time on-device; never uploaded or stored
 
 Supported platforms: Android 8.0+ (`com.bobo.app`) and macOS 11+ Apple Silicon (arm64).

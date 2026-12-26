@@ -1,7 +1,6 @@
 package com.bobo.app;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
@@ -12,36 +11,29 @@ import java.util.Locale;
 /**
  * In-app language selection (Chinese / English).
  *
- * The choice is stored in SharedPreferences and applied by wrapping the Activity
- * base context with the chosen Locale before resources are loaded. Switching the
- * language recreates the Activity so every resource string is resolved again.
+ * The choice is kept in memory for the current process only (never persisted),
+ * and applied by wrapping the Activity base context with the chosen Locale
+ * before resources are loaded. On a fresh launch the system language is used.
  */
 public final class AppLocale {
 
+    /** Legacy preferences file name, deleted on startup so old settings never linger. */
     public static final String PREFS = "bobo_prefs";
-    private static final String KEY_LANGUAGE = "language";
 
     public static final String ZH = "zh";
     public static final String EN = "en";
 
+    /** Session-only language choice; null means follow system. Never written to disk. */
+    private static volatile String sessionLanguage = null;
+
     private AppLocale() {
     }
 
-    /** Explicit stored language, or null when following the system language. */
-    public static String storedLanguage(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        String value = prefs.getString(KEY_LANGUAGE, null);
-        if (ZH.equals(value) || EN.equals(value)) {
-            return value;
-        }
-        return null;
-    }
-
-    /** Effective language on a context that has already been wrapped. */
+    /** Effective language: in-memory session choice, otherwise system language. */
     public static String currentLanguage(Context context) {
-        String stored = storedLanguage(context);
-        if (stored != null) {
-            return stored;
+        String session = sessionLanguage;
+        if (session != null) {
+            return session;
         }
         String system = systemLanguage(context);
         return system != null ? system : EN;
@@ -52,9 +44,7 @@ public final class AppLocale {
     }
 
     public static void setLanguage(Context context, String language) {
-        String value = ZH.equals(language) ? ZH : EN;
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY_LANGUAGE, value).apply();
+        sessionLanguage = ZH.equals(language) ? ZH : EN;
     }
 
     private static String systemLanguage(Context context) {
@@ -73,7 +63,7 @@ public final class AppLocale {
 
     /** Wraps a base context so that resources resolve in the chosen language. */
     public static Context wrap(Context base) {
-        String language = storedLanguage(base);
+        String language = sessionLanguage;
         if (language == null) {
             language = systemLanguage(base);
         }

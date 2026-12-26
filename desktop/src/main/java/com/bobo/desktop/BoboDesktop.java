@@ -22,15 +22,6 @@ import java.util.function.IntConsumer;
  */
 public final class BoboDesktop extends JFrame {
 
-    private static final String KEY_FREQ = "frequency_hz";
-    private static final String KEY_AMP = "amplitude_pct";
-    private static final String KEY_LOOP_AMP = "loop_amplitude_pct";
-    private static final String KEY_WAVEFORM = "waveform";
-    private static final String KEY_MODE = "mode";
-    private static final String KEY_RX_AUTO_FREQ = "rx_auto_freq";
-    private static final String KEY_RX_WAVE_MODE = "rx_wave_mode";
-    private static final String KEY_RX_WAVE_MANUAL = "rx_wave_manual";
-    private static final String KEY_TREND_WINDOW = "trend_window_index";
 
     private static final int MIN_FREQ = 20;
     private static final int MAX_FREQ = 20000;
@@ -197,7 +188,7 @@ public final class BoboDesktop extends JFrame {
 
     public BoboDesktop() {
         super("bobo");
-        loadPrefs();
+        initSessionDefaults();
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override
@@ -216,20 +207,18 @@ public final class BoboDesktop extends JFrame {
         updateAll();
     }
 
-    private void loadPrefs() {
-        frequencyHz = clampInt(DesktopPrefs.getInt(KEY_FREQ, DEFAULT_FREQ), MIN_FREQ, MAX_FREQ);
-        amplitudePct = clampInt(DesktopPrefs.getInt(KEY_AMP, DEFAULT_TX_AMP), 0, MAX_AMP);
-        loopAmpPct = clampInt(DesktopPrefs.getInt(KEY_LOOP_AMP, DEFAULT_LOOP_AMP), 0, MAX_AMP);
-        waveform = Waveforms.clamp(DesktopPrefs.getInt(KEY_WAVEFORM, Waveforms.SINE));
-        autoDetect = DesktopPrefs.getBoolean(KEY_RX_AUTO_FREQ, true);
-        rxWaveMode = clampInt(DesktopPrefs.getInt(KEY_RX_WAVE_MODE, RX_WAVE_AUTO), RX_WAVE_AUTO, RX_WAVE_CUSTOM);
-        rxManualWave = Waveforms.clamp(DesktopPrefs.getInt(KEY_RX_WAVE_MANUAL, Waveforms.SINE));
-        trendWindowIndex = clampInt(DesktopPrefs.getInt(KEY_TREND_WINDOW, DEFAULT_TREND_WINDOW_INDEX), 0, TREND_WINDOW_SECONDS.length - 1);
-        mode = clampInt(DesktopPrefs.getInt(KEY_MODE, MODE_TX), MODE_TX, MODE_LOOP);
-    }
-
-    private void saveMode() {
-        DesktopPrefs.putInt(KEY_MODE, mode);
+    /** No data is persisted: delete legacy prefs and start every launch from defaults. */
+    private void initSessionDefaults() {
+        DesktopPrefs.clearLegacy();
+        frequencyHz = DEFAULT_FREQ;
+        amplitudePct = DEFAULT_TX_AMP;
+        loopAmpPct = DEFAULT_LOOP_AMP;
+        waveform = Waveforms.SINE;
+        autoDetect = true;
+        rxWaveMode = RX_WAVE_AUTO;
+        rxManualWave = Waveforms.SINE;
+        trendWindowIndex = DEFAULT_TREND_WINDOW_INDEX;
+        mode = MODE_TX;
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -929,7 +918,6 @@ public final class BoboDesktop extends JFrame {
         if (newMode == mode) return;
         if (mode == MODE_RX && autoDetect && autoLocked) {
             frequencyHz = clampInt((int) Math.round(autoLockedFreq), MIN_FREQ, MAX_FREQ);
-            DesktopPrefs.putInt(KEY_FREQ, frequencyHz);
         }
         stopAllAudio();
         resetAutoState();
@@ -937,7 +925,6 @@ public final class BoboDesktop extends JFrame {
         resetBaselineState();
         engine.setTxFrequency(frequencyHz);
         mode = newMode;
-        saveMode();
         rxStatusState = RX_IDLE;
         resetRxReadingUi(true);
         updateAll();
@@ -961,7 +948,6 @@ public final class BoboDesktop extends JFrame {
 
     private void setWaveform(int w) {
         waveform = Waveforms.clamp(w);
-        DesktopPrefs.putInt(KEY_WAVEFORM, waveform);
         engine.setTxWaveform(waveform);
         updateWaveformUi();
         updateFrequencyFields();
@@ -973,14 +959,12 @@ public final class BoboDesktop extends JFrame {
 
     private void setTxAmplitude(int v) {
         amplitudePct = clampInt(v, 0, MAX_AMP);
-        DesktopPrefs.putInt(KEY_AMP, amplitudePct);
         engine.setTxAmplitude(amplitudePct);
         updateTxAmplitudeUi();
     }
 
     private void setLoopAmplitude(int v) {
         loopAmpPct = clampInt(v, 0, MAX_AMP);
-        DesktopPrefs.putInt(KEY_LOOP_AMP, loopAmpPct);
         if (mode == MODE_LOOP && txRunning) engine.setTxAmplitude(loopAmpPct);
         updateLoopAmplitudeUi();
     }
@@ -989,7 +973,6 @@ public final class BoboDesktop extends JFrame {
         int clamped = clampInt(hz, MIN_FREQ, MAX_FREQ);
         boolean changed = clamped != frequencyHz;
         frequencyHz = clamped;
-        DesktopPrefs.putInt(KEY_FREQ, frequencyHz);
         updateFrequencyFields();
         engine.setTxFrequency(frequencyHz);
         if (!changed && !force) return;
@@ -1042,7 +1025,6 @@ public final class BoboDesktop extends JFrame {
         Ui.choice(this, Strings.get("wave_menu_title"), items, checked, null, which -> {
             if (which == 0) {
                 rxWaveMode = RX_WAVE_AUTO;
-                DesktopPrefs.putInt(KEY_RX_WAVE_MODE, rxWaveMode);
                 resetManualWaveform();
                 updateWaveformUi();
                 updateFrequencyFields();
@@ -1051,8 +1033,6 @@ public final class BoboDesktop extends JFrame {
             } else {
                 rxWaveMode = RX_WAVE_PRESET;
                 rxManualWave = Waveforms.clamp(which - 2);
-                DesktopPrefs.putInt(KEY_RX_WAVE_MODE, rxWaveMode);
-                DesktopPrefs.putInt(KEY_RX_WAVE_MANUAL, rxManualWave);
                 updateWaveformUi();
                 updateFrequencyFields();
             }
@@ -1067,8 +1047,6 @@ public final class BoboDesktop extends JFrame {
         Ui.choice(this, Strings.get("custom_wave_title"), labels, rxManualWave, null, which -> {
             rxWaveMode = RX_WAVE_CUSTOM;
             rxManualWave = Waveforms.clamp(which);
-            DesktopPrefs.putInt(KEY_RX_WAVE_MODE, rxWaveMode);
-            DesktopPrefs.putInt(KEY_RX_WAVE_MANUAL, rxManualWave);
             updateWaveformUi();
             updateFrequencyFields();
         });
@@ -1107,11 +1085,9 @@ public final class BoboDesktop extends JFrame {
                 enableAutoDetect();
             } else if (which == 1) {
                 autoDetect = false;
-                DesktopPrefs.putBoolean(KEY_RX_AUTO_FREQ, false);
                 showCustomFrequencyDialog(true);
             } else {
                 autoDetect = false;
-                DesktopPrefs.putBoolean(KEY_RX_AUTO_FREQ, false);
                 applyFrequencyInternal(FREQ_PRESETS[which - 2], false);
             }
             updateAutoUi();
@@ -1132,7 +1108,6 @@ public final class BoboDesktop extends JFrame {
     private void enableAutoDetect() {
         if (mode != MODE_RX) return;
         autoDetect = true;
-        DesktopPrefs.putBoolean(KEY_RX_AUTO_FREQ, true);
         resetAutoState();
         resetManualWaveform();
         resetBaselineState();
@@ -1167,7 +1142,6 @@ public final class BoboDesktop extends JFrame {
             int hz = clampInt((int) Math.round(Double.parseDouble(result.replace(',', '.'))), MIN_FREQ, MAX_FREQ);
             if (inRx) {
                 autoDetect = false;
-                DesktopPrefs.putBoolean(KEY_RX_AUTO_FREQ, false);
             }
             applyFrequencyInternal(hz, false);
             updateAutoUi();
@@ -1180,7 +1154,6 @@ public final class BoboDesktop extends JFrame {
         for (int i = 0; i < WINDOW_KEYS.length; i++) labels[i] = Strings.get(WINDOW_KEYS[i]);
         Ui.choice(this, Strings.get("trend_window_title"), labels, trendWindowIndex, null, which -> {
             trendWindowIndex = which;
-            DesktopPrefs.putInt(KEY_TREND_WINDOW, trendWindowIndex);
             updateWindowButton();
         });
     }

@@ -15,7 +15,8 @@ public final class Strings {
 
     private static final Map<String, String> EN = new HashMap<>();
     private static final Map<String, String> ZH = new HashMap<>();
-    private static String language = defaultLanguage();
+    /** Session-only language (never persisted); null means follow system. */
+    private static volatile String language = null;
 
     static {
         load("/strings/en.xml", EN);
@@ -25,11 +26,7 @@ public final class Strings {
     private Strings() {
     }
 
-    private static String defaultLanguage() {
-        String saved = DesktopPrefs.get("language", null);
-        if ("zh".equals(saved) || "en".equals(saved)) {
-            return saved;
-        }
+    private static String systemLanguage() {
         String lang = Locale.getDefault().getLanguage();
         return lang != null && lang.toLowerCase(Locale.US).startsWith("zh") ? "zh" : "en";
     }
@@ -56,12 +53,13 @@ public final class Strings {
     }
 
     public static boolean isZh() {
-        return "zh".equals(language);
+        String lang = language;
+        if (lang == null) lang = systemLanguage();
+        return "zh".equals(lang);
     }
 
     public static void setLanguage(String lang) {
         language = "zh".equals(lang) ? "zh" : "en";
-        DesktopPrefs.put("language", language);
     }
 
     public static String get(String key) {
