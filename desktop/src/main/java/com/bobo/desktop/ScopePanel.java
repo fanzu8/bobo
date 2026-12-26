@@ -332,10 +332,10 @@ public final class ScopePanel extends JComponent {
 
                 double delta = newestDb - baselineDb;
                 String dl = Strings.fmt("delta_format", String.format(Locale.US, "%.1f", Math.abs(delta)));
-                g2.setFont(Ui.font(11.5f, true));
-                g2.setColor(Ui.col(CURRENT_COLOR));
+                g2.setFont(Ui.font(15f, true));
+                g2.setColor(Ui.col(0xFFFF4D4F));
                 FontMetrics dfm = g2.getFontMetrics();
-                int dy = y + 15 <= bottom ? y + 15 : Math.max(top + 12, y - 6);
+                int dy = y + 19 <= bottom ? y + 19 : Math.max(top + 15, y - 7);
                 g2.drawString(dl, right - 2 - dfm.stringWidth(dl), dy);
             }
         }

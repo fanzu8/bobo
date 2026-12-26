@@ -153,8 +153,9 @@ public class ScopeView extends View {
         baselineLabelPaint.setColor(Ui.withAlpha(BASELINE_COLOR, 225));
         baselineLabelPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 
-        nowLabelPaint.setTextSize(Ui.sp(context, 11.5f));
-        nowLabelPaint.setColor(CURRENT_COLOR);
+        // Real-time delta label on the right of the plot: larger and red.
+        nowLabelPaint.setTextSize(Ui.sp(context, 15f));
+        nowLabelPaint.setColor(0xFFFF4D4F);
         nowLabelPaint.setTextAlign(Paint.Align.RIGHT);
         nowLabelPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     }
@@ -452,9 +453,9 @@ public class ScopeView extends View {
             if (!Double.isNaN(baselineDb)) {
                 double delta = newestDb - baselineDb;
                 String deltaLabel = context.getString(R.string.delta_format, formatAbsValue(delta));
-                float nowLabelY = newestLineY + dp(13);
-                if (nowLabelY > getHeight() - dp(2)) {
-                    nowLabelY = newestLineY - dp(5);
+                float nowLabelY = newestLineY + dp(17);
+                if (nowLabelY > getHeight() - dp(3)) {
+                    nowLabelY = newestLineY - dp(7);
                 }
                 canvas.drawText(deltaLabel, plotRight - dp(4), nowLabelY, nowLabelPaint);
             }
