@@ -25,8 +25,8 @@
 
     <string name="tx_freq_tip">Suggested 800–1500 Hz for best auto-recognition accuracy</string>
     <string name="hint_tx">Tip: amplitude is independently adjustable 0–100%. Triangle/square/sawtooth are band-limited and lose harmonics at high frequencies. Do not hold close to your ear for long.</string>
-    <string name="hint_rx">Detection: waveform and frequency both default to Auto; dropdown order is Auto / Custom / Presets. The scope draws sine, triangle, square or sawtooth according to the detected waveform (quadrature lock-in + IIRJ 4th-order Butterworth, −3 dB passband about ±2.5 Hz); you can also force the scope shape manually under Waveform. Amplitude and dBFS always refer to the locked fundamental (dBFS = 20·log10(amplitude/√2), not calibrated SPL). Stability: amplitude peak-to-peak ≤1.2 dB and phase residual ≤5° over the last 16 readings → Locked.</string>
-    <string name="hint_loop">Loopback: this phone transmits and receives simultaneously. The top waveform/frequency/amplitude controls are the transmitter settings (manual); the oscilloscope below auto-detects the received frequency and waveform and draws the recovered waveform. Default output amplitude is 30% of system volume; lower it or the system volume if the signal is too strong. For isolation tests, use a second phone as receiver and this phone in Loopback or TX.</string>
+    <string name="hint_rx">Note:\n  - RX uses the microphone to detect sound waves; please allow permission if prompted.\n  - Scope recovers the locked fundamental; dBFS is digital level, not calibrated SPL.\n  - Stability: over 16 readings, level variation ≤1.2 dB and phase residual ≤5°.</string>
+    <string name="hint_loop">Tip: loopback also uses the microphone to detect sound while transmitting. Lower output level if too strong; for isolation tests, receive on a second phone.</string>
     <string name="amp_prefix_tx">Amplitude (% of system volume)</string>
     <string name="amp_prefix_loop">Output amplitude (% of system volume)</string>
     <string name="label_waveform">Waveform</string>

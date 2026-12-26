@@ -44,7 +44,10 @@ public final class Strings {
                 Element e = (Element) nodes.item(i);
                 String name = e.getAttribute("name");
                 if (!name.isEmpty()) {
-                    target.put(name, e.getTextContent());
+                    String text = e.getTextContent()
+                            .replace("\\n", "\n")
+                            .replace("\\t", "\t");
+                    target.put(name, text);
                 }
             }
         } catch (Exception e) {
