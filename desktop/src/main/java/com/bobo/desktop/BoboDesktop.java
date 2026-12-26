@@ -416,9 +416,8 @@ public final class BoboDesktop extends JFrame {
         windowButton.setSolid(Ui.SURFACE_2, Ui.SURFACE_3, Ui.TEXT, Ui.STROKE, 100);
         windowButton.addActionListener(e -> showTrendWindowMenu());
         leftHeader.add(scopeTitle);
-        leftHeader.add(Box.createHorizontalStrut(8));
-        leftHeader.add(windowButton);
         leftHeader.add(Box.createHorizontalGlue());
+        leftHeader.add(windowButton);
         scopeHeader.add(leftHeader, BorderLayout.CENTER);
         addCardChild(scopeCard, scopeHeader, 0);
 
@@ -457,7 +456,7 @@ public final class BoboDesktop extends JFrame {
         dbCol.add(deltaValue);
         addCardChild(scopeCard, readoutRow, 0);
 
-        legendLabel = Ui.label("", 10, Ui.DIM, false);
+        legendLabel = Ui.label("", 9, Ui.DIM, false);
         legendLabel.setBorder(new EmptyBorder(8, 8, 0, 8));
         addCardChild(scopeCard, legendLabel, 0);
 
@@ -466,7 +465,7 @@ public final class BoboDesktop extends JFrame {
         baselineRow.setOpaque(false);
         baselineRow.setAlignmentX(Component.LEFT_ALIGNMENT);
         baselineRow.setBorder(new EmptyBorder(8, 8, 0, 8));
-        baselineInfo = Ui.label(Strings.get("baseline_info_none"), 11, Ui.DIM, false);
+        baselineInfo = Ui.label(Strings.get("baseline_info_none"), 11, Ui.MUTED, false);
         baselineRow.add(baselineInfo, BorderLayout.CENTER);
         JPanel bBtns = new JPanel();
         bBtns.setOpaque(false);
@@ -1628,11 +1627,11 @@ public final class BoboDesktop extends JFrame {
         if (has) {
             baselineInfo.setText(Strings.fmt(baselineAuto ? "baseline_info_auto_format" : "baseline_info_manual_format",
                     formatDb(baselineDb)));
-            baselineInfo.setForeground(Ui.col(Ui.BASELINE_COLOR));
         } else {
             baselineInfo.setText(Strings.get("baseline_info_none"));
-            baselineInfo.setForeground(Ui.col(Ui.DIM));
         }
+        // Same colour as the "示波器" section title.
+        baselineInfo.setForeground(Ui.col(Ui.MUTED));
         if (baselineButton != null) {
             baselineButton.setText(Strings.get(has ? "baseline_reset" : "baseline_record"));
         }

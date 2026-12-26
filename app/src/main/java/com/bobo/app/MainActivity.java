@@ -459,6 +459,8 @@ public class MainActivity extends Activity {
         scopeHeader.setGravity(Gravity.CENTER_VERTICAL);
         scopeTitle = Ui.textView(this, getString(R.string.scope_title_rx), 13, Ui.MUTED, true);
         scopeHeader.addView(scopeTitle, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        View headerSpacer = new View(this);
+        scopeHeader.addView(headerSpacer, Ui.lpWeight(1f, 1));
         rxWindowButton = Ui.center(Ui.textView(this,
                 getString(R.string.trend_window_button_format, trendWindowLabel(trendWindowIndex)),
                 11, Ui.TEXT, true));
@@ -512,8 +514,8 @@ public class MainActivity extends Activity {
                 0, Ui.dp(this, 4), 0, 0));
 
         // Waveform/period/range legend moved below the plot, grouped with the stability line.
-        // Same DIM colour as "未设基线", but a slightly smaller 10sp size.
-        rxScopeLegend = Ui.textView(this, "", 10, Ui.DIM, false);
+        // Secondary legend: DIM colour and smaller 9sp size.
+        rxScopeLegend = Ui.textView(this, "", 9, Ui.DIM, false);
         rxScopeLegend.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
         rxScopeCard.addView(rxScopeLegend, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, Ui.dp(this, 8), 0, 0));
@@ -523,7 +525,7 @@ public class MainActivity extends Activity {
         baselineRow.setOrientation(LinearLayout.HORIZONTAL);
         baselineRow.setGravity(Gravity.CENTER_VERTICAL);
         baselineRow.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
-        rxBaselineInfo = Ui.textView(this, getString(R.string.baseline_info_none), 11, Ui.DIM, false);
+        rxBaselineInfo = Ui.textView(this, getString(R.string.baseline_info_none), 11, Ui.MUTED, false);
         baselineRow.addView(rxBaselineInfo, Ui.lpWeight(1f, ViewGroup.LayoutParams.WRAP_CONTENT));
         // Outlined secondary button (clearly a button, not a status pill).
         rxManualBaselineBtn = Ui.center(Ui.textView(this, getString(R.string.baseline_manual_input), 11, CURRENT_COLOR, true));
@@ -2215,11 +2217,11 @@ public class MainActivity extends Activity {
             rxBaselineInfo.setText(getString(baselineAuto
                     ? R.string.baseline_info_auto_format : R.string.baseline_info_manual_format,
                     formatDb(baselineDb)));
-            rxBaselineInfo.setTextColor(BASELINE_COLOR);
         } else {
             rxBaselineInfo.setText(R.string.baseline_info_none);
-            rxBaselineInfo.setTextColor(Ui.DIM);
         }
+        // Same colour as the "示波器" section title.
+        rxBaselineInfo.setTextColor(Ui.MUTED);
         rxBaselineBtn.setText(has ? R.string.baseline_reset : R.string.baseline_record);
         rxClearBaselineBtn.setVisibility(has ? View.VISIBLE : View.GONE);
         if (!has && rxAttenText != null) {
