@@ -1,6 +1,6 @@
 English | [简体中文](README.zh-CN.md)
 
-<p align="center"><img src="bobo.svg" width="64" height="64" alt="bobo logo"></p>
+<p align="center"><img src="docs/social-preview.png" width="760" alt="bobo · Sound Insulation Test"></p>
 
 # bobo · Sound Insulation Test
 
@@ -8,7 +8,7 @@ Turn a phone or Mac into an acoustic signal generator and oscilloscope: transmit
 
 | Transmit TX | Receive RX |
 | --- | --- |
-| <img src="docs/screenshot-tx.png" width="350" alt="Transmit TX"> | <img src="docs/screenshot-rx.png" width="350" alt="Receive RX"> |
+| <img src="docs/screenshot-tx.png" width="233" alt="Transmit TX"> | <img src="docs/screenshot-rx.png" width="233" alt="Receive RX"> |
 
 ## Uses
 

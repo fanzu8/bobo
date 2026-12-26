@@ -1,6 +1,6 @@
 [English](README.md) | 简体中文
 
-<p align="center"><img src="bobo.svg" width="64" height="64" alt="bobo logo"></p>
+<p align="center"><img src="docs/social-preview.png" width="760" alt="bobo · Sound Insulation Test"></p>
 
 # 波波（bobo）· 隔音效果检测
 
@@ -8,7 +8,7 @@
 
 | 发射 TX | 接收 RX |
 | --- | --- |
-| <img src="docs/screenshot-tx.png" width="350" alt="发射 TX"> | <img src="docs/screenshot-rx.png" width="350" alt="接收 RX"> |
+| <img src="docs/screenshot-tx.png" width="233" alt="发射 TX"> | <img src="docs/screenshot-rx.png" width="233" alt="接收 RX"> |
 
 ## 用途
 
