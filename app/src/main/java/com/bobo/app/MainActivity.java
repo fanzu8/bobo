@@ -16,6 +16,7 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -467,12 +468,25 @@ public class MainActivity extends Activity {
         rxWindowButton.setOnClickListener(v -> showTrendWindowMenu());
         scopeHeader.addView(rxWindowButton, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Ui.dp(this, 8), 0, 0, 0));
-        View headerSpacer = new View(this);
-        scopeHeader.addView(headerSpacer, Ui.lpWeight(1f, 1));
+        rxScopeCard.addView(scopeHeader, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Stability judgment at the top of the chart: [status chip] [判定/指标] in one line.
+        LinearLayout stabilityRow = new LinearLayout(this);
+        stabilityRow.setOrientation(LinearLayout.HORIZONTAL);
+        stabilityRow.setGravity(Gravity.CENTER_VERTICAL);
+        stabilityRow.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
         rxStatusChip = Ui.center(Ui.textView(this, getString(R.string.status_idle), 11, Ui.MUTED, true));
         rxStatusChip.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
-        scopeHeader.addView(rxStatusChip, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        rxScopeCard.addView(scopeHeader, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        stabilityRow.addView(rxStatusChip, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        rxStabilityText = Ui.textView(this, getString(R.string.stability_waiting), 11, Ui.DIM, false);
+        rxStabilityText.setSingleLine(true);
+        rxStabilityText.setEllipsize(TextUtils.TruncateAt.END);
+        rxStabilityText.setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1,
+                android.util.TypedValue.COMPLEX_UNIT_SP);
+        stabilityRow.addView(rxStabilityText, Ui.lpWeight(1f, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Ui.dp(this, 8), 0, 0, 0));
+        rxScopeCard.addView(stabilityRow, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                0, Ui.dp(this, 6), 0, 0));
 
         scopeView = new ScopeView(this, Ui.RX);
         scopeView.setTrendWindowSeconds(TREND_WINDOW_SECONDS[trendWindowIndex]);
@@ -502,11 +516,6 @@ public class MainActivity extends Activity {
         rxScopeLegend.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
         rxScopeCard.addView(rxScopeLegend, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, Ui.dp(this, 8), 0, 0));
-
-        rxStabilityText = Ui.textView(this, getString(R.string.stability_waiting), 11, Ui.DIM, false);
-        rxStabilityText.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
-        rxScopeCard.addView(rxStabilityText, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                0, Ui.dp(this, 6), 0, 0));
 
         // Baseline: automatic from the first stable window (manual override / clear available).
         LinearLayout baselineRow = new LinearLayout(this);
@@ -584,6 +593,16 @@ public class MainActivity extends Activity {
         }
         if (sharedFreqField != null) {
             sharedFreqField.setCompact(loop);
+        }
+        if (scopeView != null && scopeView.getLayoutParams() != null) {
+            // LOOP has the compact TX controls above; keep the scope slightly shorter so
+            // the baseline row and action buttons stay fully visible above the bottom button.
+            int desiredHeight = Ui.dp(this, loop ? 160 : 192);
+            ViewGroup.LayoutParams slp = scopeView.getLayoutParams();
+            if (slp.height != desiredHeight) {
+                slp.height = desiredHeight;
+                scopeView.setLayoutParams(slp);
+            }
         }
         rxPanel.removeAllViews();
         if (loop) {

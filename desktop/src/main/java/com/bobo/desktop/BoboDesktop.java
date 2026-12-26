@@ -420,9 +420,21 @@ public final class BoboDesktop extends JFrame {
         leftHeader.add(windowButton);
         leftHeader.add(Box.createHorizontalGlue());
         scopeHeader.add(leftHeader, BorderLayout.CENTER);
-        statusChip = new Ui.PillLabel(Strings.get("status_idle"), 11, Ui.MUTED, true, Ui.SURFACE_2, 100);
-        scopeHeader.add(statusChip, BorderLayout.EAST);
         addCardChild(scopeCard, scopeHeader, 0);
+
+        // Stability at the top of the chart: [status] [judgement/metrics] in one line.
+        JPanel stabilityRow = new JPanel();
+        stabilityRow.setOpaque(false);
+        stabilityRow.setLayout(new BoxLayout(stabilityRow, BoxLayout.X_AXIS));
+        stabilityRow.setAlignmentX(Component.LEFT_ALIGNMENT);
+        statusChip = new Ui.PillLabel(Strings.get("status_idle"), 11, Ui.MUTED, true, Ui.SURFACE_2, 100);
+        stabilityRow.add(statusChip);
+        stabilityRow.add(Box.createHorizontalStrut(8));
+        stabilityLabel = Ui.label(Strings.get("stability_waiting"), 11, Ui.DIM, false);
+        stabilityLabel.setAlignmentY(Component.CENTER_ALIGNMENT);
+        stabilityRow.add(stabilityLabel);
+        stabilityRow.add(Box.createHorizontalGlue());
+        addCardChild(scopeCard, stabilityRow, 6);
 
         scope = new ScopePanel(Ui.RX);
         scope.setTrendWindowSeconds(TREND_WINDOW_SECONDS[trendWindowIndex]);
@@ -448,10 +460,6 @@ public final class BoboDesktop extends JFrame {
         legendLabel = Ui.label("", 11, Ui.MUTED, false);
         legendLabel.setBorder(new EmptyBorder(8, 8, 0, 8));
         addCardChild(scopeCard, legendLabel, 0);
-
-        stabilityLabel = Ui.label(Strings.get("stability_waiting"), 11, Ui.DIM, false);
-        stabilityLabel.setBorder(new EmptyBorder(6, 8, 0, 8));
-        addCardChild(scopeCard, stabilityLabel, 0);
 
         // Baseline row
         JPanel baselineRow = new JPanel(new BorderLayout(6, 0));
