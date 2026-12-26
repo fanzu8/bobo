@@ -512,7 +512,8 @@ public class MainActivity extends Activity {
                 0, Ui.dp(this, 4), 0, 0));
 
         // Waveform/period/range legend moved below the plot, grouped with the stability line.
-        rxScopeLegend = Ui.textView(this, "", 11, Ui.MUTED, false);
+        // Match the "未设基线" line: same 11sp size and DIM colour.
+        rxScopeLegend = Ui.textView(this, "", 11, Ui.DIM, false);
         rxScopeLegend.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
         rxScopeCard.addView(rxScopeLegend, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, Ui.dp(this, 8), 0, 0));
