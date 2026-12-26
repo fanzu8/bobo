@@ -240,8 +240,10 @@ public final class ScopePanel extends JComponent {
             g2.drawString(empty, cx - efm.stringWidth(empty) / 2, midY + efm.getAscent() / 2);
         }
 
-        // Right trend axis range
-        int visible = Math.min(trendCount, Math.max(2, (int) Math.round(trendWindowSeconds * trendRateHz)));
+        // Right trend axis range. Samples fill the plot from the right edge leftwards
+        // according to the selected window, matching the Android ScopeView.
+        int windowSamples = Math.max(2, (int) Math.round(trendWindowSeconds * trendRateHz));
+        int visible = Math.min(trendCount, windowSamples);
         double minDb = Double.POSITIVE_INFINITY;
         double maxDb = Double.NEGATIVE_INFINITY;
         if (visible > 0) {
@@ -287,27 +289,45 @@ public final class ScopePanel extends JComponent {
             }
         }
 
-        // Trend line
-        if (visible > 0 && !Double.isNaN(newestDb)) {
+        // Trend line: newest sample on the right edge, older samples fill right-to-left
+        // proportionally to the selected window.
+        if (visible > 0) {
+            double stepX = pw / (double) (windowSamples - 1);
+            int stride = Math.max(1, (int) Math.ceil(visible / Math.max(80.0, pw)));
             Path2D.Double tp = new Path2D.Double();
-            for (int i = 0; i < visible; i++) {
-                int idx = (trendHead - visible + i + MAX_TREND_SAMPLES) % MAX_TREND_SAMPLES;
+            boolean started = false;
+            int lastDrawnJ = -1;
+            for (int j = 0; j < visible; j += stride) {
+                int idx = (trendHead - visible + j + MAX_TREND_SAMPLES) % MAX_TREND_SAMPLES;
                 double v = trend[idx];
-                double x = left + pw * (visible == 1 ? 1.0 : i / (double) (visible - 1));
+                double x = right - (visible - 1 - j) * stepX;
                 double y = bottom - ph * (v - bottomDb) / dbSpan;
                 y = Math.max(top, Math.min(bottom, y));
-                if (i == 0) tp.moveTo(x, y);
-                else tp.lineTo(x, y);
+                if (!started) {
+                    tp.moveTo(x, y);
+                    started = true;
+                } else {
+                    tp.lineTo(x, y);
+                }
+                lastDrawnJ = j;
             }
-            g2.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            g2.setColor(Ui.col(TREND_COLOR));
-            g2.draw(tp);
-            double ny = bottom - ph * (newestDb - bottomDb) / dbSpan;
-            ny = Math.max(top, Math.min(bottom, ny));
+            int newestIdx = (trendHead - 1 + MAX_TREND_SAMPLES) % MAX_TREND_SAMPLES;
+            double newestY = bottom - ph * (trend[newestIdx] - bottomDb) / dbSpan;
+            newestY = Math.max(top, Math.min(bottom, newestY));
+            if (!started) {
+                tp.moveTo(right, newestY);
+            } else if (lastDrawnJ != visible - 1) {
+                tp.lineTo(right, newestY);
+            }
+            if (visible >= 2) {
+                g2.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g2.setColor(Ui.col(TREND_COLOR));
+                g2.draw(tp);
+            }
             g2.setColor(Ui.alpha(TREND_COLOR, 60));
-            g2.fillOval(right - 7, (int) Math.round(ny) - 7, 14, 14);
+            g2.fillOval(right - 7, (int) Math.round(newestY) - 7, 14, 14);
             g2.setColor(Ui.col(TREND_COLOR));
-            g2.fillOval(right - 4, (int) Math.round(ny) - 4, 8, 8);
+            g2.fillOval(right - 4, (int) Math.round(newestY) - 4, 8, 8);
         }
 
         // Realtime horizontal dashed line and baseline dashed line
