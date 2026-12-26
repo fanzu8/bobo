@@ -529,26 +529,27 @@ public class MainActivity extends Activity {
 
         LinearLayout baselineButtons = new LinearLayout(this);
         baselineButtons.setOrientation(LinearLayout.HORIZONTAL);
-        baselineButtons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        baselineButtons.setGravity(Gravity.CENTER_VERTICAL);
+        // Three equal-width columns (or two equal columns when Clear is hidden), evenly spaced.
         // Outlined secondary button (clearly a button, not a status pill).
         rxManualBaselineBtn = Ui.center(Ui.textView(this, getString(R.string.baseline_manual_input), 11, CURRENT_COLOR, true));
-        rxManualBaselineBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        rxManualBaselineBtn.setPadding(Ui.dp(this, 4), Ui.dp(this, 5), Ui.dp(this, 4), Ui.dp(this, 5));
         rxManualBaselineBtn.setBackground(Ui.selector(this, 0xFF142A3E, 0xFF1E3B56, 8, CURRENT_COLOR, 1f));
         rxManualBaselineBtn.setOnClickListener(v -> showManualBaselineDialog());
-        baselineButtons.addView(rxManualBaselineBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        baselineButtons.addView(rxManualBaselineBtn, Ui.lpWeight(1f, ViewGroup.LayoutParams.WRAP_CONTENT));
         rxClearBaselineBtn = Ui.center(Ui.textView(this, getString(R.string.clear), 11, Ui.MUTED, true));
-        rxClearBaselineBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        rxClearBaselineBtn.setPadding(Ui.dp(this, 4), Ui.dp(this, 5), Ui.dp(this, 4), Ui.dp(this, 5));
         rxClearBaselineBtn.setBackground(Ui.selector(this, Ui.SURFACE_2, Ui.SURFACE_3, 8, Ui.STROKE, 1f));
         rxClearBaselineBtn.setOnClickListener(v -> clearBaseline());
         rxClearBaselineBtn.setVisibility(View.GONE);
-        baselineButtons.addView(rxClearBaselineBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+        baselineButtons.addView(rxClearBaselineBtn, Ui.lpWeight(1f, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Ui.dp(this, 8), 0, 0, 0));
         // Filled primary button: bright blue fill + dark text, rounded rectangle (not a pill).
         rxBaselineBtn = Ui.center(Ui.textView(this, getString(R.string.baseline_record), 11, 0xFF052A3A, true));
-        rxBaselineBtn.setPadding(Ui.dp(this, 12), Ui.dp(this, 5), Ui.dp(this, 12), Ui.dp(this, 5));
+        rxBaselineBtn.setPadding(Ui.dp(this, 4), Ui.dp(this, 5), Ui.dp(this, 4), Ui.dp(this, 5));
         rxBaselineBtn.setBackground(Ui.selector(this, 0xFF38BDF8, 0xFF0EA5E9, 8));
         rxBaselineBtn.setOnClickListener(v -> captureBaseline());
-        baselineButtons.addView(rxBaselineBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+        baselineButtons.addView(rxBaselineBtn, Ui.lpWeight(1f, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Ui.dp(this, 8), 0, 0, 0));
         baselineRow.addView(baselineButtons, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, Ui.dp(this, 6), 0, 0));
