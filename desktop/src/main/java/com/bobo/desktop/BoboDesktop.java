@@ -166,6 +166,8 @@ public final class BoboDesktop extends JFrame {
     private Ui.RoundedButton manualBaselineButton;
     private Ui.RoundedButton clearBaselineButton;
     private Ui.RoundedButton baselineButton;
+    private JPanel baselineButtonsPanel;
+    private boolean baselineButtonsShowClear = false;
     private Ui.PillLabel clipWarn;
     private Ui.DropdownField sharedWaveField;
     private Ui.DropdownField sharedFreqField;
@@ -460,32 +462,31 @@ public final class BoboDesktop extends JFrame {
         legendLabel.setBorder(new EmptyBorder(8, 8, 0, 8));
         addCardChild(scopeCard, legendLabel, 0);
 
-        // Baseline row
-        JPanel baselineRow = new JPanel(new BorderLayout(6, 0));
+        // Baseline: two rows — info text on top, evenly distributed buttons below.
+        JPanel baselineRow = new JPanel();
         baselineRow.setOpaque(false);
+        baselineRow.setLayout(new BoxLayout(baselineRow, BoxLayout.Y_AXIS));
         baselineRow.setAlignmentX(Component.LEFT_ALIGNMENT);
         baselineRow.setBorder(new EmptyBorder(8, 8, 0, 8));
         baselineInfo = Ui.label(Strings.get("baseline_info_none"), 11, Ui.MUTED, false);
-        baselineRow.add(baselineInfo, BorderLayout.CENTER);
-        JPanel bBtns = new JPanel();
-        bBtns.setOpaque(false);
-        bBtns.setLayout(new BoxLayout(bBtns, BoxLayout.X_AXIS));
+        baselineInfo.setAlignmentX(Component.LEFT_ALIGNMENT);
+        baselineRow.add(baselineInfo);
+        baselineRow.add(Box.createVerticalStrut(6));
+        baselineButtonsPanel = new JPanel(new GridLayout(1, 2, 8, 0));
+        baselineButtonsPanel.setOpaque(false);
+        baselineButtonsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        baselineButtonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
         manualBaselineButton = smallButton(Strings.get("baseline_manual_input"), Ui.CURRENT_COLOR);
         manualBaselineButton.setSolid(0xFF142A3E, 0xFF1E3B56, Ui.CURRENT_COLOR, Ui.CURRENT_COLOR, 8);
         manualBaselineButton.addActionListener(e -> showManualBaselineDialog());
         clearBaselineButton = smallButton(Strings.get("clear"), Ui.MUTED);
         clearBaselineButton.setSolid(Ui.SURFACE_2, Ui.SURFACE_3, Ui.MUTED, Ui.STROKE, 8);
-        clearBaselineButton.setVisible(false);
         clearBaselineButton.addActionListener(e -> clearBaseline());
         baselineButton = smallButton(Strings.get("baseline_record"), 0xFF052A3A);
         baselineButton.setSolid(0xFF38BDF8, 0xFF0EA5E9, 0xFF052A3A, 8);
         baselineButton.addActionListener(e -> captureBaseline());
-        bBtns.add(manualBaselineButton);
-        bBtns.add(Box.createHorizontalStrut(6));
-        bBtns.add(clearBaselineButton);
-        bBtns.add(Box.createHorizontalStrut(6));
-        bBtns.add(baselineButton);
-        baselineRow.add(bBtns, BorderLayout.EAST);
+        layoutBaselineButtons(false);
+        baselineRow.add(baselineButtonsPanel);
         addCardChild(scopeCard, baselineRow, 0);
 
         clipWarn = new Ui.PillLabel(Strings.get("clip_warning"), 11, 0xFFFFD6D6, true, Ui.DANGER_SOFT, 100);
@@ -1635,8 +1636,29 @@ public final class BoboDesktop extends JFrame {
         if (baselineButton != null) {
             baselineButton.setText(Strings.get(has ? "baseline_reset" : "baseline_record"));
         }
-        if (clearBaselineButton != null) clearBaselineButton.setVisible(has);
+        layoutBaselineButtons(has);
         if (!has && deltaValue != null) deltaValue.setVisible(false);
+    }
+
+    /** Two equal columns without baseline, three equal columns once Clear is available. */
+    private void layoutBaselineButtons(boolean showClear) {
+        if (baselineButtonsPanel == null || manualBaselineButton == null
+                || clearBaselineButton == null || baselineButton == null) {
+            return;
+        }
+        if (baselineButtonsShowClear == showClear && baselineButtonsPanel.getComponentCount() > 0) {
+            return;
+        }
+        baselineButtonsShowClear = showClear;
+        baselineButtonsPanel.removeAll();
+        if (baselineButtonsPanel.getLayout() instanceof GridLayout) {
+            ((GridLayout) baselineButtonsPanel.getLayout()).setColumns(showClear ? 3 : 2);
+        }
+        baselineButtonsPanel.add(manualBaselineButton);
+        if (showClear) baselineButtonsPanel.add(clearBaselineButton);
+        baselineButtonsPanel.add(baselineButton);
+        baselineButtonsPanel.revalidate();
+        baselineButtonsPanel.repaint();
     }
 
     private void updateAttenUi(double db) {
