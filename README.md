@@ -1,6 +1,6 @@
 English | [简体中文](README.zh-CN.md)
 
-<p align="center"><img src="docs/social-preview.png" width="760" alt="bobo · Sound Insulation Test"></p>
+<p align="center"><img src="docs/social-preview.png" width="120" alt="bobo · Sound Insulation Test"></p>
 
 # bobo · Sound Insulation Test
 
