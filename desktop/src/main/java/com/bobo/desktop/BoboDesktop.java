@@ -457,7 +457,7 @@ public final class BoboDesktop extends JFrame {
         dbCol.add(deltaValue);
         addCardChild(scopeCard, readoutRow, 0);
 
-        legendLabel = Ui.label("", 11, Ui.DIM, false);
+        legendLabel = Ui.label("", 10, Ui.DIM, false);
         legendLabel.setBorder(new EmptyBorder(8, 8, 0, 8));
         addCardChild(scopeCard, legendLabel, 0);
 
