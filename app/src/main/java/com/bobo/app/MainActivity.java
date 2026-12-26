@@ -109,6 +109,7 @@ public class MainActivity extends Activity {
     private boolean rxRunning = false;
     private boolean startRxAfterPermission = false;
     private boolean permissionRequestInFlight = false;
+    private boolean resetOnNextStart = false;
     private long actionClickGuardUntilMs = 0L;
 
     // Root views
@@ -2401,9 +2402,20 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        // Reopening the app from recents also starts from fresh defaults (nothing is kept).
+        if (resetOnNextStart) {
+            resetOnNextStart = false;
+            recreate();
+        }
+    }
+
+    @Override
     protected void onStop() {
         // Never leave a tone or the microphone running while in the background.
         stopAllAudio();
+        resetOnNextStart = !isFinishing();
         super.onStop();
     }
 
