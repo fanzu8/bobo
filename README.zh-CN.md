@@ -1,5 +1,7 @@
 [English](README.md) | 简体中文
 
+<p align="center"><img src="bobo.svg" width="64" height="64" alt="bobo logo"></p>
+
 # 波波（bobo）· 隔音效果检测
 
 把手机或 Mac 变成声学信号发生器与示波器：发射测试音、接收并锁相分析，用来检测隔音效果和观察声学信号。支持 Android 与 macOS（Apple Silicon）。

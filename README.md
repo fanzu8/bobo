@@ -1,5 +1,7 @@
 English | [简体中文](README.zh-CN.md)
 
+<p align="center"><img src="bobo.svg" width="64" height="64" alt="bobo logo"></p>
+
 # bobo · Sound Insulation Test
 
 Turn a phone or Mac into an acoustic signal generator and oscilloscope: transmit test tones, receive and lock-in analyze them to measure sound insulation and inspect acoustic signals. Supports Android and macOS (Apple Silicon).
